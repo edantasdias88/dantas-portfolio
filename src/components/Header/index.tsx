@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 import { useMotionValueEvent, useScroll } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import logo from '@/assets/images/logo-wordmark.webp'
+import { BrandLogo } from '@/components/BrandLogo'
 import { useTheme } from '@/lib/theme'
 import { FullscreenMenu } from '../FullscreenMenu'
 import { Moon, Sun } from '../Icons'
@@ -31,13 +31,9 @@ export function Header() {
     <header className={styles.header}>
       <div className={`container ${styles.inner} ${isCompact ? styles.compact : ''}`}>
         <Link to="/" className={styles.brand} aria-label={t('a11y.home')}>
-          <img
+          <BrandLogo
             className={styles.logo}
             data-brand-logo
-            src={logo}
-            width={229}
-            height={29}
-            alt=""
           />
         </Link>
 

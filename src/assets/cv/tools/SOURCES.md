@@ -1,0 +1,3 @@
+- `git.svg` and `trello.svg` were distributed by [Devicon](https://github.com/devicons/devicon).
+- `wordpress.svg` and `google-tag-manager.svg` were distributed by [Logos](https://github.com/gilbarbara/logos).
+- `wordpress-dark.png` is the official [white WordPress mark](https://s.w.org/style/images/about/WordPress-logotype-wmark-white.png), downsampled to 96 px.

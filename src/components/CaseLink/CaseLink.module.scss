@@ -107,6 +107,16 @@
   transform: rotate(-45deg);
 }
 
+@media (hover: none) {
+  .actionButton .arrow {
+    transform: rotate(45deg);
+  }
+
+  .actionButton[data-direction='previous'] .arrow {
+    transform: rotate(-45deg);
+  }
+}
+
 .outlineWhite circle {
   transition: fill var(--dur-base) var(--ease-out);
 }

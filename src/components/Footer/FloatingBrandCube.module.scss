@@ -1,0 +1,83 @@
+@use 'styles/tokens' as *;
+
+.scene {
+  --float-duration: 5s;
+  --shadow-tone: color-mix(in srgb, var(--navy-950) 76%, transparent);
+
+  position: relative;
+  justify-self: center;
+  width: min(100%, 22rem);
+  aspect-ratio: 5 / 4;
+  container-type: inline-size;
+
+  @include up(md) { width: min(100%, 32rem); }
+
+  :global([data-theme='dark']) & {
+    --shadow-tone: color-mix(in srgb, var(--navy-950) 46%, transparent);
+  }
+}
+
+.paper {
+  position: absolute;
+  top: 69%;
+  left: 50%;
+  width: 54.5cqi;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.shadow {
+  position: absolute;
+  top: 51%;
+  left: 53%;
+  width: 57%;
+  height: 51%;
+  border-radius: 50%;
+  background: var(--shadow-tone);
+  filter: blur(2.2cqi);
+  opacity: 0.68;
+  transform: translate(-50%, -50%);
+}
+
+.floating {
+  --cube-size: 25cqi;
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  width: var(--cube-size);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.canvas {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 180%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .floating {
+    animation: float var(--float-duration) var(--ease-in-out) infinite;
+  }
+
+  .shadow {
+    animation: shadow var(--float-duration) var(--ease-in-out) infinite;
+  }
+
+  .scene[data-visible='false'] :is(.floating, .shadow) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes float {
+  50% { transform: translate(-50%, calc(-50% - 3.6cqi)); }
+}
+
+@keyframes shadow {
+  50% {
+    opacity: 0.36;
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+}

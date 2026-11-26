@@ -5,7 +5,7 @@ import { ProjectVisual } from '@/components/ProjectVisual'
 import { Reveal } from '@/components/Reveal'
 import { Seo } from '@/components/Seo'
 import { caseHref, portfolioProjects } from '@/data/projects'
-import page from '../page.module.scss'
+import { PROJECTS_LIST_ID, ProjectsHero } from './ProjectsHero'
 import styles from './Projects.module.scss'
 
 export default function ProjectsPage() {
@@ -13,15 +13,9 @@ export default function ProjectsPage() {
   return (
     <>
       <Seo title={t('meta.projects.title')} description={t('meta.projects.description')} />
-      <section className={page.hero}>
-        <div className={`container ${page.heroInner}`}>
-          <p className="eyebrow">{t('projectsPage.eyebrow')}</p>
-          <h1 className={page.heroTitle}>{t('projectsPage.title')}</h1>
-          <p className="lead">{t('projectsPage.description')}</p>
-        </div>
-      </section>
+      <ProjectsHero />
 
-      <section className={styles.listSection} aria-label={t('projects.title')}>
+      <section id={PROJECTS_LIST_ID} tabIndex={-1} className={styles.listSection} aria-label={t('projects.title')}>
         <ol className={`container ${styles.list}`}>
           {portfolioProjects.map((project, i) => {
             const key = project.key

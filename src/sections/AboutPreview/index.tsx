@@ -35,7 +35,9 @@ export function AboutPreview() {
             </Reveal>
           </div>
           <Reveal className={styles.media} y={32} delay={0.1}>
-            <Portrait alt={t('about.imageAlt')} className={styles.portrait} />
+            <Portrait alt={t('about.imageAlt')} className={styles.portrait}>
+              <span className={styles.portraitLabel}>[Edilson Dantas Dias]</span>
+            </Portrait>
           </Reveal>
         </div>
       </div>

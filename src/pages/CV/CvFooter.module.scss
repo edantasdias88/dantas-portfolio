@@ -1,0 +1,52 @@
+@use 'styles/tokens' as *;
+
+.footer {
+  --cv-footer-pad: var(--space-5);
+  --content-secondary: var(--content-secondary-cool);
+  margin-block-start: var(--space-9);
+
+  @include up(md) {
+    --cv-footer-pad: var(--space-6);
+    margin-block-start: var(--space-11);
+  }
+  @include up(lg) {
+    --cv-footer-pad: var(--space-8);
+    margin-block-start: var(--space-12);
+  }
+}
+
+.contact, .copyright {
+  border-block-start: 1px solid var(--border-subtle);
+  padding-block: var(--cv-footer-pad);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-5);
+
+  p { color: var(--content-secondary); }
+}
+.invite h2 {
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-snug);
+  line-height: 1.12;
+  margin-block-end: var(--space-2);
+}
+.links, .label {
+  display: flex;
+  align-items: center;
+}
+.links { flex-wrap: wrap; gap: var(--space-5); }
+.label { gap: var(--space-2); }
+.copyright { font-size: var(--fs-sm); }
+.top {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  color: var(--content-secondary);
+
+  @include hover { color: var(--content-primary); }
+  @include focus-ring;
+}
+@media print { .footer { display: none; } }

@@ -57,18 +57,4 @@
   }
 }
 
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  padding-top: var(--space-6);
-}
-
-.tag {
-  padding: var(--space-2) 15px;
-  border-radius: var(--radius-pill);
-  background: var(--background-subtle);
-  font-size: 0.75rem;
-  line-height: 1.33;
-  color: var(--content-label);
-}
+.tags { padding-top: var(--space-6); }

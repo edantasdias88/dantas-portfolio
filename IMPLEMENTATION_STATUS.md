@@ -30,7 +30,7 @@ Extraídas do Figma (conta matheus.simoes@comprealugueagora.com.br) e recortadas
 Verificado com build de produção + testes automatizados no Chrome (Playwright), sem erros de console:
 
 - Stack: React 19, TypeScript strict, Vite, SCSS Modules, React Router, Motion, i18next.
-- Rotas: `/`, `/projetos`, `/sobre-mim`, `/contato`, `/case/caa`, `/case/iruas`, `/case/dantas-ds`, 404. O case iRuas usa `/case/iruas`. Fallback SPA em `public/.htaccess` (Apache) e `public/_redirects` (Netlify).
+- Rotas: `/`, `/projetos`, `/sobre-mim`, `/contato`, `/case/compre-alugue-agora`, `/case/iruas`, `/case/dantas-ds`, 404. O case iRuas usa `/case/iruas`. Fallback SPA em `public/.htaccess` (Apache) e `public/_redirects` (Netlify).
 - Tema claro/escuro: preferência do sistema na primeira visita, escolha salva em `localStorage`, sem flash (script inline no `index.html`), `color-scheme` atualizado.
 - Idiomas pt-BR/en: detecção do navegador, escolha salva, `lang` atualizado, rota mantida, sem prefixo na URL.
 - Menu em tela cheia (Liquid Glass): Escape, foco preso e devolvido, fecha ao navegar e com voltar do navegador.

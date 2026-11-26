@@ -41,10 +41,17 @@
   height: 24px;
   filter: var(--logo-filter);
   transition: filter var(--dur-theme) var(--ease-out);
+
+  @include down(sm) {
+    min-width: 0;
+    object-fit: contain;
+    object-position: left;
+  }
 }
 
 .topActions {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: var(--space-2);
 }
@@ -151,13 +158,12 @@
   flex-shrink: 0;
 }
 
-.setting {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
+.contact {
+  gap: var(--space-2);
+  margin-inline-start: auto;
+  white-space: nowrap;
 }
 
-.settingLabel {
-  font-size: var(--fs-sm);
-  color: var(--content-secondary);
+.contactSheet {
+  --phone-sheet-layer: 160;
 }

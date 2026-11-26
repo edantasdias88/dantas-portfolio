@@ -9,8 +9,14 @@
 
 .caseBody {
   --gaps: clamp(3.75rem, 7vw, 7rem);
+  --phone-viewport-height: 100vh;
+  --phone-available-height: max(0px, calc(var(--phone-viewport-height) - var(--header-h) - var(--space-4) - var(--space-6) - env(safe-area-inset-bottom, 0px)));
   background: var(--background-base);
   color: var(--content-primary);
+
+  @supports (height: 100dvh) {
+    --phone-viewport-height: 100dvh;
+  }
 
   h2, h3 {
     scroll-margin-top: calc(var(--header-h) + var(--space-4));
@@ -228,39 +234,12 @@
   }
 }
 
-.deviceIndicators {
-  display: none;
-
-  @include down(md) {
-    display: flex;
-    justify-content: center;
-    margin-top: var(--space-2);
-  }
-
-  button {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    color: var(--content-secondary);
-
-    &::before {
-      content: '';
-      width: 7px;
-      height: 7px;
-      border: 1px solid currentColor;
-      border-radius: 50%;
-    }
-
-    &[aria-current='true'] {
-      color: var(--content-primary);
-
-      &::before { background: currentColor; }
-    }
-  }
+.solutionPhone {
+  max-width: calc(var(--phone-available-height) * 375 / 812);
+  margin-inline: auto;
 }
 
-.deviceTrack:focus-visible, .deviceIndicators button:focus-visible {
+.deviceTrack:focus-visible {
   outline: 2px solid var(--content-primary);
   outline-offset: 2px;
 }
@@ -437,100 +416,48 @@
 
 .discoveryControls {
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
+  align-items: flex-end;
   gap: var(--space-2);
   margin-top: var(--space-6);
 
   > button {
-    flex: 0 0 56px;
+    flex-shrink: 0;
     width: 56px;
     height: 56px;
 
-    &:not(:disabled):active { transform: scale(0.96); }
+    &:not([aria-disabled='true']):active { transform: scale(0.96); }
   }
-
-  width: 100%;
-  max-width: 100%;
 
   svg {
     width: 100%;
     height: 100%;
   }
-}
 
-.carouselDots {
-  position: relative;
-  display: flex;
-  flex: 0 1 auto;
-  align-items: center;
-  min-width: 0;
-  padding-inline: var(--space-2);
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset-inline: calc(-1 * var(--space-2));
-    top: calc(50% - 0.5px);
-    height: 1px;
-    background: var(--border-strong);
-  }
-
-  button {
-    position: relative;
-    display: grid;
-    place-items: center;
-    flex: 0 1 44px;
-    width: 44px;
-    min-width: 24px;
-    height: 44px;
-    cursor: pointer;
-
-    &::before {
-      content: '';
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--background-elevated);
-    }
-
-    &::after {
-      content: '';
-      position: relative;
-      width: 10px;
-      height: 10px;
-      box-sizing: border-box;
-      border: 1px solid var(--contact-500);
-      border-radius: 50%;
-      transition: width 300ms ease-in-out, height 300ms ease-in-out,
-        background-color 300ms ease-in-out, transform 300ms ease-in-out;
-    }
-
-    &[aria-current='true']::after {
-      width: 12px;
-      height: 12px;
-      background: var(--contact-500);
-    }
-
-    &:hover::after { transform: scale(1.08); }
-
-    &:focus-visible {
-      outline: 2px solid var(--border-focus);
-      outline-offset: -2px;
-      border-radius: var(--radius-pill);
-    }
-  }
-
-  @include reduced-motion {
-    button::after { transition: none; }
+  @include down(md) {
+    flex-direction: row;
+    justify-content: flex-end;
   }
 }
 
-.duetReversed .carouselDots button::before {
-  background: var(--background-subtle);
+.discoveryControls.deviceControls {
+  display: none;
+
+  @include down(md) {
+    display: flex;
+    margin-block: 0 var(--space-2);
+  }
 }
 
 .discoveryStage {
+  --phone-stagger: clamp(1.5rem, 6vw, 5rem);
+  --secondary-ratio: 0.85;
+  // Budget for both slots, including the vertical offset of the second phone.
+  --duet-phone-height: min(
+    var(--phone-available-height),
+    calc((var(--phone-available-height) - var(--phone-stagger)) / var(--secondary-ratio))
+  );
+  --duet-phone-width: calc(max(0px, var(--duet-phone-height)) * 375 / 812);
   position: relative;
   display: grid;
   grid-column: 2 / -1;
@@ -540,14 +467,20 @@
   clip-path: inset(calc(-1 * var(--space-7)));
   touch-action: pan-y pinch-zoom;
 
-  @include down(md) { grid-column: 1 / -1; }
+  @include down(md) {
+    --secondary-ratio: 0.88;
+    grid-column: 1 / -1;
+  }
 }
 
 .discoverySlot {
-  width: min(100%, 350px);
+  width: min(100%, 350px, var(--duet-phone-width));
   aspect-ratio: 375 / 812;
 
-  &:nth-child(2) { margin-top: clamp(1.5rem, 6vw, 5rem); }
+  &:nth-child(2) {
+    width: min(100%, 350px, calc(var(--duet-phone-width) * var(--secondary-ratio)));
+    margin-top: var(--phone-stagger);
+  }
 
   @include down(md) { justify-self: center; }
 }
@@ -569,8 +502,6 @@
   max-width: 1020px;
 
   h3 { font-size: clamp(1.55rem, 4vw, 3.4rem); }
-
-  .discoveryControls { justify-content: flex-start; }
 
   .discoverySlot:first-child { grid-area: 1 / 2; }
   .discoverySlot:nth-child(2) { grid-area: 1 / 1; }

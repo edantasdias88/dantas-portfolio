@@ -1,7 +1,8 @@
-import { useId, useState } from 'react'
+import { useId } from 'react'
 import type { ReactNode } from 'react'
 import { AccordionControl } from '@/components/AccordionControl'
 import { Collapse } from '@/components/Collapse'
+import { accordionEaseOut, useAccordion } from '@/lib/useAccordion'
 import styles from './Accordion.module.scss'
 
 export interface AccordionItem {
@@ -14,11 +15,16 @@ export interface AccordionItem {
 interface AccordionProps {
   items: AccordionItem[]
   initialOpenId?: string | null
+  scrollDuration?: number
 }
 
-export function Accordion({ items, initialOpenId = null }: AccordionProps) {
+export function Accordion({ items, initialOpenId = null, scrollDuration }: AccordionProps) {
   const uid = useId()
-  const [openId, setOpenId] = useState<string | null>(initialOpenId)
+  const { openId, toggle } = useAccordion(initialOpenId, scrollDuration)
+  const transition = scrollDuration === undefined ? undefined : {
+    duration: scrollDuration / 1000,
+    ease: accordionEaseOut,
+  }
 
   return (
     <ul className={styles.list}>
@@ -36,7 +42,7 @@ export function Accordion({ items, initialOpenId = null }: AccordionProps) {
                 className={styles.trigger}
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                onClick={() => setOpenId(isOpen ? null : item.id)}
+                onClick={(event) => toggle(item.id, event.currentTarget)}
               >
                 <span className={styles.number} aria-hidden="true">
                   {String(index + 1).padStart(2, '0')}
@@ -49,7 +55,7 @@ export function Accordion({ items, initialOpenId = null }: AccordionProps) {
                 <AccordionControl open={isOpen} className={styles.control} />
               </button>
             </h3>
-            <Collapse open={isOpen} id={panelId} labelledBy={buttonId}>
+            <Collapse open={isOpen} id={panelId} labelledBy={buttonId} transition={transition}>
               {item.content}
             </Collapse>
           </li>

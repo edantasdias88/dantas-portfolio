@@ -378,18 +378,10 @@
   }
 
   color: inherit;
-
-  [data-active='true'] & {
-    cursor: default;
-  }
 }
 
 .step:has(.trigger) {
   cursor: pointer;
-}
-
-.step[data-active='true'] {
-  cursor: default;
 }
 
 .panel {

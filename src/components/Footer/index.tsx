@@ -3,12 +3,14 @@ import { Link } from 'react-router'
 import { Button } from '@/components/Button'
 import { ContactOptions } from '@/components/ContactOptions'
 import { useContact } from '@/lib/contact'
+import { FloatingBrandCube } from './FloatingBrandCube'
 import styles from './Footer.module.scss'
 
 const NAV = [
   { key: 'projects', to: '/projetos' },
   { key: 'services', to: '/#servicos' },
   { key: 'aboutMe', to: '/sobre-mim' },
+  { key: 'cv', to: '/cv' },
   { key: 'contact', to: '/contato' },
 ] as const
 
@@ -33,13 +35,16 @@ export function Footer() {
       <div className={`container ${styles.inner}`}>
         {/* Figma 51:1625 — Convite para conversar */}
         <div className={styles.invite}>
-          <h2 className={styles.title}>
-            <span className={styles.titleLead}>{t('finalCta.titleLead')}</span>{' '}
-            <span className={styles.titleMuted}>{t('finalCta.titleMuted')}</span>
-          </h2>
-          <Button arrow size="lg" className={styles.inviteAction} onClick={(e) => openContact(e.currentTarget)}>
-            {t('common.cta')}
-          </Button>
+          <div className={styles.inviteCopy}>
+            <h2 className={styles.title}>
+              <span className={styles.titleLead}>{t('finalCta.titleLead')}</span>{' '}
+              <span className={styles.titleMuted}>{t('finalCta.titleMuted')}</span>
+            </h2>
+            <Button arrow size="lg" className={styles.inviteAction} onClick={(e) => openContact(e.currentTarget)}>
+              {t('common.cta')}
+            </Button>
+          </div>
+          <FloatingBrandCube />
         </div>
 
         {/* Figma 51:1591 — Rodapé */}

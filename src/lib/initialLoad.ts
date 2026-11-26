@@ -19,3 +19,23 @@ export function subscribeToInitialContentReady(listener: ReadyListener) {
   listeners.add(listener)
   return () => listeners.delete(listener)
 }
+
+let initialLoaderExited = false
+const exitListeners = new Set<ReadyListener>()
+
+export function markInitialLoaderExited() {
+  if (initialLoaderExited) return
+  initialLoaderExited = true
+  exitListeners.forEach((listener) => listener())
+  exitListeners.clear()
+}
+
+export function subscribeToInitialLoaderExit(listener: ReadyListener) {
+  if (initialLoaderExited) {
+    listener()
+    return () => {}
+  }
+
+  exitListeners.add(listener)
+  return () => exitListeners.delete(listener)
+}

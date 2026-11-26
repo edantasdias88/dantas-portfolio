@@ -20,6 +20,10 @@
       "title": "Sobre mim — Edilson Dantas",
       "description": "Conheça a trajetória, a forma de pensar e a abordagem de trabalho de Edilson Dantas."
     },
+    "cv": {
+      "title": "CV — Edilson Dantas | Senior Product Designer",
+      "description": "Currículo de Edilson Dantas Dias, Senior Product Designer com experiência em UX/UI, Design Systems, Design Ops e front-end."
+    },
     "contact": {
       "title": "Contato — Edilson Dantas",
       "description": "Conte um pouco sobre seu projeto e vamos entender como posso ajudar."
@@ -49,6 +53,7 @@
     "goToCard": "Ir para o card {{index}}"
   },
   "nav": {
+    "cv": "CV",
     "home": "Início",
     "about": "Sobre",
     "aboutMe": "Sobre mim",
@@ -333,34 +338,64 @@
     "items": [
       {
         "q": "Quais são os benefícios do design para o meu negócio?",
-        "a": "Um bom design ajuda a atrair mais usuários, melhorar a experiência, aumentar a conversão e fortalecer sua marca. Mais do que estética, o design é uma ferramenta estratégica para resolver problemas reais e gerar resultados para o seu negócio.",
+        "a": "Um bom design ajuda a atrair e fidelizar usuários, melhorar a experiência, aumentar a conversão e fortalecer sua marca. Mais do que estética, o design é uma ferramenta estratégica para resolver problemas reais e gerar valor para o seu negócio.",
         "tags": [
           "Mais usuários",
           "Melhor experiência",
           "Aumento de conversão",
           "Marca mais forte",
-          "Resultados reais"
+          "Valor para o negócio"
         ]
       },
       {
         "q": "Qual é o custo para te contratar para um projeto?",
-        "a": "O investimento depende do escopo, da complexidade e das entregas necessárias. Depois de entender seu contexto e seus objetivos, consigo propor um escopo adequado e apresentar uma estimativa de investimento."
+        "a": "Cada projeto tem necessidades diferentes. O investimento é definido de acordo com o escopo, a complexidade e as entregas necessárias. Após uma conversa inicial, apresento uma proposta alinhada aos seus objetivos e às necessidades do seu negócio.",
+        "tags": [
+          "Escopo personalizado",
+          "Proposta transparente",
+          "Investimento sob medida"
+        ]
       },
       {
         "q": "Como funciona o processo de trabalho?",
-        "a": "Começamos entendendo o problema e os objetivos do projeto. Em seguida, estruturamos a solução, desenvolvemos as propostas de design e preparamos a entrega. O processo é adaptado ao contexto, ao escopo e às pessoas envolvidas."
+        "a": "Começamos entendendo o seu negócio, os desafios e os objetivos do projeto. A partir disso, estruturo a solução, desenvolvo as propostas de design, realizo validações e refinamentos até a entrega final. Você acompanha cada etapa do processo.",
+        "tags": [
+          "Descoberta",
+          "Estratégia",
+          "Design",
+          "Validação",
+          "Entrega"
+        ]
       },
       {
         "q": "Quanto tempo leva para finalizar um projeto?",
-        "a": "O prazo varia conforme a complexidade, as entregas e as etapas de validação. Após definir o escopo, estabelecemos um cronograma realista com as principais etapas e expectativas."
+        "a": "O prazo depende da complexidade, do escopo e das etapas de validação. Antes de iniciar, definimos um cronograma realista, com entregas e etapas bem estabelecidas, equilibrando agilidade e qualidade.",
+        "tags": [
+          "Planejamento",
+          "Cronograma definido",
+          "Agilidade",
+          "Qualidade"
+        ]
       },
       {
         "q": "Você também trabalha com desenvolvimento?",
-        "a": "Sim. Além do design, também trabalho com desenvolvimento front-end, aproximando a concepção visual da implementação. A participação no desenvolvimento depende das necessidades e do escopo de cada projeto."
+        "a": "Sim. Além do design, também trabalho com desenvolvimento front-end, conectando a concepção visual à implementação. Essa integração permite criar experiências funcionais, responsivas e fiéis à proposta de design, de acordo com as necessidades de cada projeto.",
+        "tags": [
+          "Front-end",
+          "Responsividade",
+          "Fidelidade visual",
+          "Design e código"
+        ]
       },
       {
         "q": "Quando você pode começar?",
-        "a": "A disponibilidade depende dos projetos em andamento e do escopo solicitado. Entre em contato para conversarmos sobre suas necessidades, prazos e próximos passos."
+        "a": "A disponibilidade depende dos projetos em andamento e das necessidades do seu negócio. Entre em contato para conversarmos sobre sua ideia, alinharmos as expectativas e definirmos a melhor data para começar.",
+        "tags": [
+          "Conversa inicial",
+          "Alinhamento",
+          "Disponibilidade",
+          "Próximos passos"
+        ]
       }
     ],
     "titleMuted": "alguma dúvida?"
@@ -370,6 +405,10 @@
     "support": "Conte um pouco sobre seu projeto e vamos entender como posso ajudar.",
     "titleLead": "Vamos tirar sua\npróxima ideia",
     "titleMuted": "do papel."
+  },
+  "cvFooter": {
+    "title": "Vamos conversar?",
+    "description": "Estou aberto a novas oportunidades e conexões profissionais."
   },
   "footer": {
     "navigation": "Navegação",
@@ -433,9 +472,11 @@
     "notConfigured": "Você pode preencher e validar o formulário, mas o envio de mensagens ainda não está disponível."
   },
   "projectsPage": {
-    "eyebrow": "Projetos",
-    "title": "Trabalhos que conectam estratégia, design e tecnologia.",
-    "description": "Uma seleção de projetos de produto digital, experiência mobile e design system."
+    "eyebrow": "Meu portfólio",
+    "title": "Ideias que se tornam",
+    "titleMuted": "experiências.",
+    "description": "Uma seleção de projetos que conectam estratégia, design e tecnologia para resolver desafios reais.",
+    "explore": "Explore os projetos"
   },
   "case": {
     "overview": "Visão geral",
@@ -587,9 +628,9 @@
       "Para mim, Design Systems e experiência do usuário não são assuntos isolados. São partes de uma mesma visão: construir produtos digitais que façam sentido para as pessoas, atendam aos objetivos do negócio e evoluam sem perder coerência.",
       "O que me motiva é transformar desafios em soluções concretas, questionar o óbvio e encontrar maneiras melhores de fazer as coisas. Mesmo depois de tantos anos na área, continuo valorizando a curiosidade, o aprendizado e a possibilidade de evoluir a cada projeto."
     ],
+    "servicesCtaEyebrow": "Vamos criar juntos",
     "servicesCtaTitle": "O próximo passo começa com boas ideias.",
-    "servicesCtaDescription": "Conheça como posso ajudar a transformar desafios em experiências e produtos digitais.",
-    "servicesCtaLink": "Explore meus serviços",
+    "servicesCtaDescription": "Da estratégia à implementação, ajudo a transformar desafios complexos em experiências digitais que fazem sentido.",
     "imageAlt": "Retrato de Edilson Dantas"
   },
   "contactPage": {

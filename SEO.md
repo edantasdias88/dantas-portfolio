@@ -2,11 +2,11 @@
 
 ## O que o build prepara
 
-`npm run build` cria HTML inicial específico para Home, Projetos, Sobre mim, Contato e os cases CAA, iRuas e Dantas DS. Os títulos e as descrições vêm das traduções em português como fallback para crawlers que não executam JavaScript; o componente `Seo` atualiza título, descrição, idioma, Open Graph, Twitter e JSON-LD durante a navegação e quando o idioma muda.
+`npm run build` cria HTML inicial específico para Home, Projetos, Sobre mim, Contato e os cases CAA, iRuas e Dantas DS. Cada página mantém o título, a descrição de busca e o canonical próprios. O Open Graph e o Twitter Card usam os mesmos textos e imagem de compartilhamento em todas essas páginas.
 
 Como português e inglês compartilham as mesmas URLs e o idioma é uma preferência de navegador/usuário, não há URLs distintas para `hreflang` nem versões linguísticas separadas no sitemap. O conteúdo em inglês depende do JavaScript no mesmo endereço; para indexação independente por idioma, será necessário adotar URLs públicas próprias para cada língua.
 
-O build também cria `404.html` com `noindex,follow`. O `robots.txt` permite rastreamento. O sitemap e os URLs absolutos de canonical, Open Graph, Twitter e JSON-LD só são emitidos quando a origem de produção válida é fornecida.
+O build também cria `404.html` com `noindex,follow`. O `robots.txt` permite rastreamento. Por padrão, o sitemap e os metadados absolutos usam `https://edantasdias88.github.io/dantas-portfolio/`.
 
 ## Configuração para TurboSite
 
@@ -17,11 +17,19 @@ VITE_SITE_URL=https://DOMINIO-DE-PRODUCAO
 VITE_BASE_PATH=/ npm run build
 ```
 
-Substitua `DOMINIO-DE-PRODUCAO` pelo domínio HTTPS confirmado, sem caminho, barra final, credenciais, query ou fragmento. Esse exemplo é uma instrução de configuração, não um domínio a publicar. Se o domínio ainda não estiver definido, deixe `VITE_SITE_URL` vazio: o build omite URLs absolutas em vez de inventar canonicals, previews sociais ou endereços de sitemap. Não publique um build sem essa configuração se esses metadados forem necessários.
-
-O caminho de imagem social é gerado como `/images/edilson-portrait.jpg` sob a origem e o `VITE_BASE_PATH` configurado. É a fotografia já usada em Sobre mim, convertida para JPEG mantendo a imagem e as dimensões de 1155 × 1362 px. A imagem é alta e algumas plataformas podem recortá-la; confira os previews reais depois da publicação.
+Substitua `DOMINIO-DE-PRODUCAO` pela origem HTTPS confirmada quando publicar em outro domínio. Deixe `VITE_SITE_URL` e `VITE_BASE_PATH` sem sobrescrita para publicar no GitHub Pages.
 
 `public/.htaccess` deixa arquivos existentes passarem e encaminha caminhos do React Router para o SPA, sem interceptar `/api/`. Confirme com a TurboSite que Apache e `mod_rewrite` estão habilitados e que o domínio serve HTTPS. Nenhuma configuração de DNS, hospedagem ou deploy foi alterada.
+
+## Atualizar a imagem social
+
+O JPEG de 1200 × 630 px fica em `public/images/portfolio-social-v1.jpg`. Para gerar a composição com outra fotografia JPEG ou PNG em um Mac com Chrome instalado, execute:
+
+```sh
+node scripts/render-social-preview.mjs caminho/para/retrato.jpg public/images/portfolio-social-v2.jpg
+```
+
+Atualize o caminho em `src/data/socialPreview.ts` quando publicar uma nova versão. Um novo nome de arquivo ajuda a evitar a reutilização da imagem em cache. Após publicar, confira a URL pública e solicite uma nova leitura nas plataformas que oferecem ferramenta de inspeção.
 
 ## Rotas incluídas
 
@@ -29,7 +37,7 @@ O caminho de imagem social é gerado como `/images/edilson-portrait.jpg` sob a o
 - `/projetos/`
 - `/sobre-mim/`
 - `/contato/`
-- `/case/caa/`
+- `/case/compre-alugue-agora/`
 - `/case/iruas/`
 - `/case/dantas-ds/`
 
@@ -49,6 +57,6 @@ O build gera `dist/404.html` com `noindex,follow`, e a aplicação mostra a tela
 
 ## Observações de desempenho e acessibilidade
 
-As imagens principais dos cases CAA e iRuas e a fotografia social foram convertidas de PNGs RGB para JPEG mantendo dimensões e aparência; a foto social passou de aproximadamente 1,7 MB para 285 KB, a capa CAA de 2,6 MB para 653 KB e a capa iRuas de 2,7 MB para 771 KB. A imagem principal transparente do CAA foi convertida de PNG para WebP com alpha, mantendo 2592 × 1882 px e aparência visual (cerca de 3,5 MB para 512 KB).
+As imagens principais dos cases CAA e iRuas e o retrato usado em Sobre mim foram convertidos de PNGs RGB para JPEG mantendo dimensões e aparência. O retrato passou de aproximadamente 1,7 MB para 285 KB, a capa CAA de 2,6 MB para 653 KB e a capa iRuas de 2,7 MB para 771 KB. A imagem principal transparente do CAA foi convertida de PNG para WebP com alpha, mantendo 2592 × 1882 px e aparência visual (cerca de 3,5 MB para 512 KB).
 
 O projeto mantém `alt` descritivo em imagens de conteúdo e `alt=""` nas imagens decorativas encontradas na revisão estática. Essa revisão não mede contraste, ordem de foco nem Web Vitals em navegadores reais; faça uma auditoria manual e medições após o deploy.

@@ -172,6 +172,7 @@ export function ExperienceCarousel({ slides, title, description, id, reversed = 
   }
 
   const Heading = reversed ? 'h3' : 'h2'
+  const stageId = `${id}-slides`
 
   return (
     <Reveal className={reversed ? `${styles.duet} ${styles.duetReversed}` : styles.duet}>
@@ -180,12 +181,13 @@ export function ExperienceCarousel({ slides, title, description, id, reversed = 
         <div className={styles.discoveryCopy}>
           <p>{description}</p>
           <div onKeyDown={onKeyDown}>
-            <CarouselNavigation count={slides.length} active={selected} transitioning={busy} onNavigate={navigate} />
+            <CarouselNavigation count={slides.length} active={selected} transitioning={busy} controls={stageId} onNavigate={navigate} />
           </div>
         </div>
       </div>
 
       <div
+        id={stageId}
         ref={stage}
         className={styles.discoveryStage}
         onPointerDown={startSwipe}

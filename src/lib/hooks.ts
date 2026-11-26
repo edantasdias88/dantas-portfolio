@@ -31,7 +31,7 @@ export function useScrollLock(active: boolean) {
   }, [active])
 }
 
-let inertCount = 0
+const focusTrapStack: HTMLElement[] = []
 const FOCUSABLE =
   'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])'
 
@@ -52,7 +52,9 @@ export function useFocusTrap(
     const previous = returnFocusTo ?? (document.activeElement as HTMLElement | null)
 
     const root = document.getElementById('root')
-    inertCount += 1
+    const underneath = focusTrapStack.at(-1)
+    if (underneath) underneath.inert = true
+    focusTrapStack.push(container)
     root?.setAttribute('inert', '')
 
     const focusables = () =>
@@ -61,9 +63,12 @@ export function useFocusTrap(
       )
 
     const initial = container.querySelector<HTMLElement>('[data-autofocus]:not(:disabled)') ?? focusables()[0]
-    requestAnimationFrame(() => initial?.focus({ preventScroll: true }))
+    const focusFrame = requestAnimationFrame(() => {
+      if (focusTrapStack.at(-1) === container) initial?.focus({ preventScroll: true })
+    })
 
     const onKeyDown = (event: KeyboardEvent) => {
+      if (focusTrapStack.at(-1) !== container) return
       if (event.key === 'Escape') {
         event.stopPropagation()
         onClose()
@@ -85,12 +90,17 @@ export function useFocusTrap(
 
     document.addEventListener('keydown', onKeyDown)
     return () => {
+      cancelAnimationFrame(focusFrame)
       document.removeEventListener('keydown', onKeyDown)
-      inertCount -= 1
-      if (inertCount === 0) root?.removeAttribute('inert')
+      const wasTop = focusTrapStack.at(-1) === container
+      focusTrapStack.splice(focusTrapStack.indexOf(container), 1)
+      container.inert = false
+      const top = focusTrapStack.at(-1)
+      if (top) top.inert = false
+      else root?.removeAttribute('inert')
       // Só devolve o foco se ele ainda estiver nesta camada (outra camada pode ter assumido).
       const active = document.activeElement
-      if (!active || active === document.body || container.contains(active)) {
+      if (wasTop && (!active || active === document.body || container.contains(active))) {
         previous?.focus({ preventScroll: true })
       }
     }

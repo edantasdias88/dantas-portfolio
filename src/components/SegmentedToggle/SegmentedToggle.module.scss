@@ -1,0 +1,82 @@
+.toggle {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: calc(56px + 2 * var(--space-1));
+  min-height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+}
+
+.track {
+  position: absolute;
+  inset-inline: var(--space-1);
+  top: 50%;
+  transform: translateY(-50%);
+  height: 32px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-default);
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+  transition: border-color var(--dur-base) var(--ease-out);
+
+  .toggle:hover &,
+  .toggle:focus-within & {
+    border-color: var(--border-strong);
+  }
+}
+
+.thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--background-inverse);
+  transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
+
+  [data-active='1'] & {
+    transform: translateX(24px);
+  }
+}
+
+.option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--content-secondary);
+  transition: color var(--dur-base) var(--ease-out);
+
+  &:first-of-type {
+    padding-inline-start: var(--space-2);
+  }
+
+  &:last-of-type {
+    padding-inline-end: var(--space-2);
+  }
+
+  &[aria-pressed='true'] {
+    color: var(--content-inverse);
+
+    .symbol {
+      animation: theme-icon-change 240ms var(--ease-out) both;
+    }
+  }
+
+  // Keep the control steady during the global translated-copy animation.
+  :global(html[data-language-transition]) & {
+    animation: none;
+  }
+}
+
+.symbol {
+  display: grid;
+  place-items: center;
+}

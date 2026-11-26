@@ -1,3 +1,4 @@
+import { TooltipLabel } from '@/components/Tooltip'
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -106,9 +107,9 @@ function PinnedProjects() {
                     <span className={styles.thumb} aria-hidden="true">
                       <ProjectVisual project={project} className={styles.thumbVisual} />
                     </span>
-                    <span className={styles.sideTooltip} aria-hidden="true">
+                    <TooltipLabel className={styles.sideTooltip} aria-hidden="true">
                       {t(`projects.items.${project.key}.name`)}
-                    </span>
+                    </TooltipLabel>
                   </button>
                 </li>
               ))}

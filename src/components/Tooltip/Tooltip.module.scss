@@ -1,0 +1,35 @@
+@use 'styles/tokens' as *;
+
+.label {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: #000;
+  color: #fff;
+  font: 400 var(--fs-sm) / 1.4 var(--font-sans);
+  text-align: center;
+
+  :global([data-theme='dark']) & {
+    background: #fff;
+    color: #000;
+  }
+}
+
+.anchored {
+  position: fixed;
+  z-index: 100;
+  max-width: calc(100vw - 16px);
+  overflow-wrap: anywhere;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(3px);
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out),
+    visibility var(--dur-fast);
+
+  &[data-open='true'] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  @include reduced-motion { transition: none; transform: none; }
+  @media print { display: none; }
+}

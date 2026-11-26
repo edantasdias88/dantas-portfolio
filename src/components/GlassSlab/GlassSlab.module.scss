@@ -1,0 +1,54 @@
+.slab {
+  --glass-top: color-mix(in srgb, var(--background-elevated) 83%, transparent);
+  --glass-bottom: color-mix(in srgb, var(--background-subtle) 76%, transparent);
+  --glass-edge: color-mix(in srgb, var(--border-strong-cool) 24%, transparent);
+  --glass-highlight: color-mix(in srgb, var(--background-elevated) 90%, transparent);
+  --glass-shadow: color-mix(in srgb, var(--navy-950) 19%, transparent);
+
+  position: absolute;
+  inset: 0;
+  transform: rotateX(54.736deg) rotateZ(-45deg);
+  transform-style: preserve-3d;
+
+  > * {
+    position: absolute;
+    inset: 0;
+    border-radius: 12%;
+  }
+
+  :global([data-theme='dark']) & {
+    --glass-top: color-mix(in srgb, var(--border-strong-cool) 19%, transparent);
+    --glass-bottom: color-mix(in srgb, var(--background-subtle) 74%, transparent);
+    --glass-edge: color-mix(in srgb, var(--border-strong-cool) 32%, transparent);
+    --glass-highlight: color-mix(in srgb, var(--content-primary) 36%, transparent);
+    --glass-shadow: color-mix(in srgb, var(--neutral-950) 66%, transparent);
+  }
+
+  &[data-brand] {
+    --glass-top: color-mix(in srgb, var(--brand-500) 79%, transparent);
+    --glass-bottom: color-mix(in srgb, var(--brand-600) 71%, transparent);
+    --glass-edge: color-mix(in srgb, var(--brand-700) 54%, transparent);
+    --glass-highlight: color-mix(in srgb, var(--content-on-brand) 49%, transparent);
+  }
+}
+
+.back {
+  background: var(--glass-bottom);
+  box-shadow: 0 10px 28px -5px var(--glass-shadow);
+  transform: translateZ(-3.5cqi);
+}
+
+.middle {
+  background: var(--glass-edge);
+  transform: translateZ(-2.3cqi);
+}
+
+.bevel {
+  background: var(--glass-edge);
+  transform: translateZ(-1.15cqi);
+}
+
+.surface {
+  background: linear-gradient(145deg, var(--glass-top), var(--glass-bottom));
+  box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 0 0 1px var(--glass-edge);
+}

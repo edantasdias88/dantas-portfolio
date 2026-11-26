@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
-import { subscribeToInitialContentReady } from '@/lib/initialLoad'
-import logo from '@/assets/images/logo-wordmark.webp'
+import { markInitialLoaderExited, subscribeToInitialContentReady } from '@/lib/initialLoad'
+import { BrandLogo } from '@/components/BrandLogo'
 import styles from './InitialLoader.module.scss'
 
 const PROGRESS_DURATION = 3000
@@ -19,7 +19,7 @@ export function InitialLoader() {
   const [leaving, setLeaving] = useState(false)
   const [visible, setVisible] = useState(true)
   const lastProgress = useRef(-1)
-  const logoFill = useRef<HTMLImageElement>(null)
+  const logoFill = useRef<SVGSVGElement>(null)
 
   useEffect(() => {
     let frame = 0
@@ -34,6 +34,7 @@ export function InitialLoader() {
       window.clearTimeout(removeTimer)
       document.documentElement.removeAttribute('data-initial-transition')
       setVisible(false)
+      markInitialLoaderExited()
     }
 
     const finish = () => {
@@ -48,7 +49,7 @@ export function InitialLoader() {
       }
 
       const source = logoFill.current
-      const target = document.querySelector<HTMLImageElement>('[data-brand-logo]')
+      const target = document.querySelector<SVGSVGElement>('[data-brand-logo]')
       if (!source || !target || typeof source.animate !== 'function') {
         removeTimer = window.setTimeout(completeExit, EXIT_DURATION)
         return
@@ -73,7 +74,7 @@ export function InitialLoader() {
         left: `${sourceRect.left}px`,
         top: `${sourceRect.top}px`,
         width: `${sourceRect.width}px`,
-        height: `${sourceRect.height}px`,
+        height: 'auto',
         zIndex: '10001',
         clipPath: 'none',
         transformOrigin: 'top left',
@@ -154,25 +155,8 @@ export function InitialLoader() {
       <div className={styles.composition} aria-hidden="true">
         <span className={styles.percentage}>{progress}%</span>
         <div className={styles.logo}>
-          <img
-            className={styles.logoGhost}
-            src={logo}
-            width={640}
-            height={80}
-            alt=""
-            draggable={false}
-            decoding="async"
-          />
-          <img
-            className={styles.logoFill}
-            ref={logoFill}
-            src={logo}
-            width={640}
-            height={80}
-            alt=""
-            draggable={false}
-            decoding="async"
-          />
+          <BrandLogo className={styles.logoGhost} />
+          <BrandLogo className={styles.logoFill} ref={logoFill} />
         </div>
         <div className={styles.track}>
           <span className={styles.fill} />

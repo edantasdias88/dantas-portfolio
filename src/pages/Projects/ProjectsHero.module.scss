@@ -1,0 +1,200 @@
+@use 'styles/tokens' as *;
+
+.hero {
+  padding-block: calc(var(--header-h) + clamp(var(--space-7), 6.5vw, var(--space-11)))
+    clamp(var(--space-9), 9vw, var(--space-12));
+  background: var(--background-base);
+}
+
+:global(#lista-de-projetos):focus {
+  outline: none;
+}
+
+.layout {
+  display: grid;
+  grid-template-areas: 'copy' 'scene' 'explore';
+  align-items: center;
+  gap: var(--space-6);
+
+  @include up(md) {
+    grid-template-areas: 'content scene';
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space-6);
+  }
+
+  @include up(lg) { gap: var(--space-8); }
+}
+
+.content {
+  display: contents;
+
+  @include up(md) {
+    display: grid;
+    grid-area: content;
+    justify-items: start;
+    gap: var(--space-8);
+  }
+}
+
+.copy {
+  grid-area: copy;
+  display: grid;
+  gap: var(--space-5);
+
+  @include up(md) { grid-area: auto; }
+
+  > :last-child { max-width: 38ch; }
+}
+
+.heading {
+  font-size: var(--fs-h1);
+  font-weight: 500;
+  letter-spacing: var(--ls-tight);
+  line-height: var(--lh-tight);
+  color: var(--content-primary);
+
+  span {
+    display: block;
+    color: var(--content-secondary);
+  }
+}
+
+.explore {
+  grid-area: explore;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-4);
+  min-height: 44px;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--content-primary);
+  transition: color var(--dur-base) var(--ease-out);
+
+  @include up(md) { grid-area: auto; }
+
+  @include hover {
+    color: var(--accent-content);
+
+    .arrow svg { transform: translateY(3px); }
+  }
+
+  &:focus-visible {
+    color: var(--accent-content);
+    outline-offset: var(--space-1);
+
+    .arrow svg { transform: translateY(3px); }
+  }
+
+  @include reduced-motion {
+    &, .arrow svg { transition: none; }
+    &:is(:hover, :focus-visible) .arrow svg { transform: none; }
+  }
+}
+
+.rule {
+  flex: 0 1 clamp(24px, 5vw, 64px);
+  width: clamp(24px, 5vw, 64px);
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.arrow {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--content-on-brand);
+  background: var(--contact-500);
+
+  svg { transition: transform var(--dur-base) var(--ease-out); }
+}
+
+.scene {
+  --stack-glow: color-mix(in srgb, var(--brand-500) 16%, transparent);
+  position: relative;
+  grid-area: scene;
+  width: min(100%, 23rem);
+  aspect-ratio: 1.08;
+  justify-self: center;
+  perspective: 1000px;
+  container-type: inline-size;
+
+  @include up(md) { width: min(100%, 31rem); }
+
+  :global([data-theme='dark']) & {
+    --stack-glow: color-mix(in srgb, var(--brand-500) 24%, transparent);
+  }
+}
+
+.glow {
+  position: absolute;
+  inset: 77% 3% -12%;
+  background: radial-gradient(ellipse at center, var(--stack-glow), transparent 68%);
+  transform: scaleY(0.72);
+  pointer-events: none;
+}
+
+.tilt {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+  transition: transform 600ms var(--ease-out);
+
+  @include hover {
+    transition-duration: var(--dur-base);
+  }
+}
+
+.layer {
+  position: absolute;
+  left: 50%;
+  width: 51%;
+  aspect-ratio: 1;
+  top: var(--layer-top);
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+  pointer-events: none;
+
+  &[data-layer='strategy'] {
+    --layer-top: 36.5%;
+    --float-offset: -0.8cqi;
+    --float-delay: -0.2s;
+    z-index: 3;
+  }
+
+  &[data-layer='design'] {
+    --layer-top: 49%;
+    --float-offset: 0.65cqi;
+    --float-delay: -0.9s;
+    z-index: 2;
+  }
+
+  &[data-layer='technology'] {
+    --layer-top: 61.5%;
+    --float-offset: 1.15cqi;
+    --float-delay: -1.5s;
+    z-index: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .layer { animation: drift 5s var(--ease-in-out) var(--float-delay) infinite; }
+  .scene[data-visible='false'] .layer { animation-play-state: paused; }
+}
+
+@include reduced-motion {
+  .tilt {
+    transition: none;
+    transform: none;
+  }
+}
+
+@keyframes drift {
+  50% { transform: translate(-50%, calc(-50% + var(--float-offset))); }
+}

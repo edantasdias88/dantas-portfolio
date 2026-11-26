@@ -1,9 +1,12 @@
 @use 'styles/tokens' as *;
 
-// Figma 44:1190 — py 160, gap 80
 .section {
-  padding-block: var(--section-y);
-  background: var(--background-base);
+  --working-section-padding: var(--space-9);
+  padding-block: var(--working-section-padding);
+  background: var(--background-subtle);
+
+  @include up(md) { --working-section-padding: var(--space-11); }
+  @include up(lg) { --working-section-padding: var(--space-12); }
 }
 
 .inner {
@@ -32,11 +35,58 @@
   flex-shrink: 0;
   width: 64px;
   height: 60px;
+  overflow: visible;
 
   @include down(md) {
     width: 48px;
     height: 45px;
   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pace {
+    animation: pace 2.8s ease-in-out infinite;
+  }
+
+  .dialogue {
+    animation: dialogue 3.6s ease-in-out 160ms infinite;
+  }
+
+  .collaboration {
+    animation: collaboration 4s ease-in-out 340ms infinite;
+  }
+
+  .precision {
+    animation: precision 5s ease-in-out 520ms infinite;
+  }
+
+  .section[data-visible='false'] :is(.pace, .dialogue, .collaboration, .precision) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes pace {
+  0%, 85%, 100% { transform: translate(0, 0); }
+  34%, 46% { transform: translate(10px, -10px); }
+}
+
+@keyframes dialogue {
+  0%, 100% { transform: translateX(0); }
+  48% { transform: translateX(-10px); }
+}
+
+@keyframes collaboration {
+  0%, 100% { transform: translate(0, 0); }
+  52% { transform: translate(-11px, -9px); }
+}
+
+// As translações posicionam o centro do círculo em cada vértice do quadrado.
+@keyframes precision {
+  0%, 100% { transform: translate(0, 0); }
+  24% { transform: translate(-0.5px, 39.5px); }
+  49% { transform: translate(-42.5px, 39.5px); }
+  73% { transform: translate(-42.5px, -1.5px); }
+  98% { transform: translate(-0.5px, -1.5px); }
 }
 
 .content {
@@ -47,14 +97,14 @@
 }
 
 .title {
-  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.15625rem); // 34.5/44
+  font-size: 1.5rem;
   font-weight: 500;
   line-height: 1.275;
   color: var(--content-partnership);
 }
 
 .text {
-  font-size: clamp(1.125rem, 0.95rem + 0.6vw, 1.5625rem); // 25/35
+  font-size: 1.125rem;
   line-height: 1.4;
   color: var(--content-secondary-partnership);
 }

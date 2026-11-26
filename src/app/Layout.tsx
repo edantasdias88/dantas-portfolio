@@ -1,14 +1,18 @@
 import { motion, useReducedMotion } from 'motion/react'
-import { Suspense } from 'react'
+import { lazy, Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Outlet, ScrollRestoration, useLocation, useMatches } from 'react-router'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 
+const CvFooter = lazy(() => import('@/pages/CV/CvFooter'))
+
 export function Layout() {
   const { t } = useTranslation()
   const { pathname } = useLocation()
-  const isNotFound = useMatches().some((match) => match.id === 'not-found')
+  const matches = useMatches()
+  const isNotFound = matches.some((match) => match.id === 'not-found')
+  const isCv = matches.some((match) => match.id === 'cv')
   const reduce = useReducedMotion()
 
   return (
@@ -31,7 +35,7 @@ export function Layout() {
           </motion.div>
         </Suspense>
       </main>
-      {!isNotFound && <Footer />}
+      {!isNotFound && (isCv ? <Suspense><CvFooter /></Suspense> : <Footer />)}
       <ScrollRestoration />
     </>
   )

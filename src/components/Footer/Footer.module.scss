@@ -22,6 +22,17 @@
 }
 
 .invite {
+  display: grid;
+  align-items: center;
+  gap: var(--space-8);
+
+  @include up(md) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+    column-gap: var(--space-7);
+  }
+}
+
+.inviteCopy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;

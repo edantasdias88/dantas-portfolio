@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { BadgeList } from '@/components/BadgeList'
 import { Accordion } from '@/components/Accordion'
 import { Reveal } from '@/components/Reveal'
 import styles from './FAQ.module.scss'
@@ -12,15 +13,7 @@ export function FAQ() {
     content: (
       <div className={styles.answer}>
         <p>{item.a}</p>
-        {item.tags && (
-          <ul className={styles.tags}>
-            {item.tags.map((tag) => (
-              <li key={tag} className={styles.tag}>
-                {tag}
-              </li>
-            ))}
-          </ul>
-        )}
+        {item.tags && <BadgeList items={item.tags} className={styles.tags} />}
       </div>
     ),
   }))

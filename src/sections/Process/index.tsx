@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import bg from '@/assets/figma/process/bg.svg'
 import contour from '@/assets/figma/process/contour.svg'
@@ -11,6 +11,7 @@ import step2 from '@/assets/figma/process/step-2.svg'
 import step3 from '@/assets/figma/process/step-3.svg'
 import step4 from '@/assets/figma/process/step-4.svg'
 import { Reveal } from '@/components/Reveal'
+import { useAccordion } from '@/lib/useAccordion'
 import styles from './Process.module.scss'
 
 const ICONS = [
@@ -24,7 +25,7 @@ export function Process() {
   const { t } = useTranslation()
   const uid = useId()
   const steps = t('process.steps', { returnObjects: true })
-  const [active, setActive] = useState(0)
+  const { openId: active, toggle } = useAccordion<number>(0)
 
   return (
     <section id="processo" className={styles.section} aria-labelledby="process-title">
@@ -73,7 +74,7 @@ export function Process() {
                         className={styles.trigger}
                         aria-expanded={isActive}
                         aria-controls={panelId}
-                        onClick={() => setActive(i)}
+                        onClick={(event) => toggle(i, event.currentTarget)}
                       >
                         {step.title}
                       </button>

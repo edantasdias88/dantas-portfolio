@@ -20,6 +20,10 @@
       "title": "About me — Edilson Dantas",
       "description": "Learn about Edilson Dantas's background, way of thinking and approach to work."
     },
+    "cv": {
+      "title": "CV — Edilson Dantas | Senior Product Designer",
+      "description": "Résumé of Edilson Dantas Dias, a Senior Product Designer with experience in UX/UI, Design Systems, Design Ops and front-end development."
+    },
     "contact": {
       "title": "Contact — Edilson Dantas",
       "description": "Tell me a little about your project and let's see how I can help."
@@ -49,6 +53,7 @@
     "goToCard": "Go to card {{index}}"
   },
   "nav": {
+    "cv": "CV",
     "home": "Home",
     "about": "About",
     "aboutMe": "About me",
@@ -333,34 +338,64 @@
     "items": [
       {
         "q": "How does design benefit my business?",
-        "a": "Good design helps attract more users, improve the experience, increase conversion and strengthen your brand. More than aesthetics, design is a strategic tool to solve real problems and drive results for your business.",
+        "a": "Good design helps attract and retain users, improve their experience, increase conversion and strengthen your brand. Beyond aesthetics, design is a strategic tool for solving real problems and creating value for your business.",
         "tags": [
           "More users",
           "Better experience",
           "Higher conversion",
           "Stronger brand",
-          "Real results"
+          "Business value"
         ]
       },
       {
         "q": "How much does it cost to hire you for a project?",
-        "a": "The investment depends on the scope, complexity and deliverables. Once I understand your context and goals, I can propose a suitable scope and share an estimate."
+        "a": "Every project has different needs. The investment depends on the scope, complexity and required deliverables. After an initial conversation, I put together a proposal aligned with your goals and business needs.",
+        "tags": [
+          "Custom scope",
+          "Transparent proposal",
+          "Tailored investment"
+        ]
       },
       {
         "q": "How does the work process go?",
-        "a": "We start by understanding the problem and the project's goals. Then we structure the solution, develop the design proposals and prepare the handoff. The process adapts to the context, the scope and the people involved."
+        "a": "We start by understanding your business, challenges and project goals. From there, I structure the solution, develop design proposals, validate and refine them through final delivery. You're involved at every stage.",
+        "tags": [
+          "Discovery",
+          "Strategy",
+          "Design",
+          "Validation",
+          "Delivery"
+        ]
       },
       {
         "q": "How long does it take to finish a project?",
-        "a": "Timelines vary with complexity, deliverables and review rounds. Once the scope is set, we agree on a realistic schedule with the main milestones and expectations."
+        "a": "The timeline depends on complexity, scope and review stages. Before we start, we agree on a realistic schedule with clearly defined deliverables and milestones, balancing speed and quality.",
+        "tags": [
+          "Planning",
+          "Clear timeline",
+          "Speed",
+          "Quality"
+        ]
       },
       {
         "q": "Do you also do development?",
-        "a": "Yes. Besides design, I also do front-end development, bringing visual design and implementation closer together. How involved I am in development depends on each project's needs and scope."
+        "a": "Yes. Alongside design, I do front-end development, connecting the visual concept to implementation. That lets me build functional, responsive experiences that stay true to the design and meet each project's needs.",
+        "tags": [
+          "Front-end",
+          "Responsive design",
+          "Visual fidelity",
+          "Design and code"
+        ]
       },
       {
         "q": "When can you start?",
-        "a": "Availability depends on ongoing projects and the scope requested. Get in touch so we can talk about your needs, timeline and next steps."
+        "a": "Availability depends on my current projects and your business needs. Get in touch so we can discuss your idea, align expectations and agree on the best start date.",
+        "tags": [
+          "Initial conversation",
+          "Alignment",
+          "Availability",
+          "Next steps"
+        ]
       }
     ],
     "titleMuted": "any questions?"
@@ -370,6 +405,10 @@
     "support": "Tell me a little about your project and let's see how I can help.",
     "titleLead": "Let's get your\nnext idea",
     "titleMuted": "off the ground."
+  },
+  "cvFooter": {
+    "title": "Let's talk?",
+    "description": "I'm open to new opportunities and professional connections."
   },
   "footer": {
     "navigation": "Navigation",
@@ -433,9 +472,11 @@
     "notConfigured": "You can fill out and validate the form, but message sending is not available yet."
   },
   "projectsPage": {
-    "eyebrow": "Projects",
-    "title": "Work that brings strategy, design and technology together.",
-    "description": "A selection of digital product, mobile experience and design system projects."
+    "eyebrow": "My portfolio",
+    "title": "Ideas that become",
+    "titleMuted": "experiences.",
+    "description": "A selection of projects that bring strategy, design and technology together to solve real challenges.",
+    "explore": "Explore the projects"
   },
   "case": {
     "overview": "Overview",
@@ -587,9 +628,9 @@
       "To me, Design Systems and user experience are not separate topics. They are parts of one view: building digital products that make sense to people, meet business goals and evolve without losing coherence.",
       "I am motivated by turning challenges into concrete solutions, questioning the obvious and finding better ways to do things. Even after many years in the field, I still value curiosity, learning and the chance to grow with every project."
     ],
+    "servicesCtaEyebrow": "Let's create together",
     "servicesCtaTitle": "The next step starts with good ideas.",
-    "servicesCtaDescription": "See how I can help turn challenges into digital products and experiences.",
-    "servicesCtaLink": "Explore my services",
+    "servicesCtaDescription": "From strategy to implementation, I help turn complex challenges into digital experiences that make sense.",
     "imageAlt": "Portrait of Edilson Dantas"
   },
   "contactPage": {

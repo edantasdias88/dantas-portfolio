@@ -1,0 +1,450 @@
+{
+  "name": "Edilson Dantas Dias",
+  "headline": "Senior Product Designer & Design Systems",
+  "email": "edantasdias88@gmail.com",
+  "phone": "+55 11 96591-9851",
+  "stats": { "clock": 19, "pen": 14, "layers": 10 },
+  "areas": [
+    "Product Design",
+    "UX/UI Design",
+    "Design Systems",
+    "Front-end"
+  ],
+  "experience": [
+    {
+      "company": "Compre & Alugue Agora",
+      "start": "2021-11",
+      "end": null,
+      "duration": null,
+      "pt": {
+        "role": "Product Designer",
+        "bullets": [
+          "Criação de experiências digitais centradas no usuário para produtos web e mobile.",
+          "Condução de pesquisas, prototipação e testes para validar hipóteses de design.",
+          "Implementação de práticas de Design Ops para padronizar fluxos e ferramentas.",
+          "Gestão e evolução do Design System da empresa.",
+          "Apoio à integração entre design, tecnologia e negócio para melhorar a eficiência e a consistência dos produtos."
+        ]
+      },
+      "en": {
+        "role": "Product Designer",
+        "bullets": [
+          "Designed user-centered experiences for web and mobile products.",
+          "Conducted research, prototyping and testing to validate design hypotheses.",
+          "Implemented Design Ops practices to standardize workflows and tools.",
+          "Managed and evolved the company’s design system.",
+          "Helped integrate design, engineering and business to improve product consistency and efficiency."
+        ]
+      },
+      "casePath": "/case/compre-alugue-agora"
+    },
+    {
+      "company": "Accenture Brasil",
+      "start": "2021-01",
+      "end": "2021-11",
+      "duration": [
+        0,
+        11
+      ],
+      "pt": {
+        "role": "Product Designer | UX/UI Designer",
+        "bullets": [
+          "Desenvolvimento de soluções digitais para grandes clientes de diversos setores.",
+          "Participação em pesquisa, ideação, prototipação e entrega.",
+          "Colaboração com times multidisciplinares em projetos complexos e escaláveis.",
+          "Alinhamento das experiências aos objetivos de negócio e apoio à evolução de design systems."
+        ]
+      },
+      "en": {
+        "role": "Product Designer | UX/UI Designer",
+        "bullets": [
+          "Developed digital solutions for major clients across industries.",
+          "Participated in research, ideation, prototyping and delivery.",
+          "Worked with multidisciplinary teams on complex, scalable projects.",
+          "Aligned experiences with business goals and helped evolve design systems."
+        ]
+      }
+    },
+    {
+      "company": "Focus Textil",
+      "start": "2017-08",
+      "end": "2021-01",
+      "duration": [
+        3,
+        6
+      ],
+      "pt": {
+        "role": "Senior UX Designer — Coordenador front-end",
+        "bullets": [
+          "Liderança de práticas de UX para produtos internos no time de TI e Inovação.",
+          "Tradução de necessidades de negócio e dos usuários em interfaces intuitivas.",
+          "Design de interação, usabilidade e soluções escaláveis para desktop, tablet e celular."
+        ]
+      },
+      "en": {
+        "role": "Senior UX Designer — Front-end Coordinator",
+        "bullets": [
+          "Led UX practices for internal products on the IT and Innovation team.",
+          "Translated business and user needs into intuitive interfaces.",
+          "Designed interactions and usability solutions across desktop, tablet and mobile."
+        ]
+      }
+    },
+    {
+      "company": "Advance Telecomunicações Ltda.",
+      "start": "2015-11",
+      "end": "2017-08",
+      "duration": [
+        1,
+        10
+      ],
+      "pt": {
+        "role": "Senior UX/UI Designer",
+        "bullets": [
+          "Liderança de projetos UX/UI para produtos digitais web e mobile.",
+          "Mapeamento de jornadas, definição de fluxos e criação de wireframes e protótipos.",
+          "Integração com produto, tecnologia e marketing, com foco em acessibilidade e escalabilidade.",
+          "Contribuição para estruturar e evoluir o Design System da empresa."
+        ]
+      },
+      "en": {
+        "role": "Senior UX/UI Designer",
+        "bullets": [
+          "Led UX/UI projects for web and mobile products.",
+          "Mapped journeys, defined flows and created wireframes and prototypes.",
+          "Partnered with product, engineering and marketing with a focus on accessibility and scalability.",
+          "Helped structure and evolve the company’s design system."
+        ]
+      }
+    },
+    {
+      "company": "MPP Interativa",
+      "start": "2014-06",
+      "end": "2015-11",
+      "duration": [
+        1,
+        6
+      ],
+      "pt": {
+        "role": "UX/UI Designer",
+        "bullets": [
+          "Criação de interfaces web e mobile para clientes de diferentes segmentos.",
+          "Desenvolvimento de wireframes, protótipos e validações com foco em UX.",
+          "Colaboração com criação, conteúdo e tecnologia em campanhas e produtos digitais."
+        ]
+      },
+      "en": {
+        "role": "UX/UI Designer",
+        "bullets": [
+          "Designed web and mobile interfaces for clients across industries.",
+          "Developed wireframes and prototypes and conducted UX validation.",
+          "Worked with creative, content and technology teams on campaigns and digital products."
+        ]
+      }
+    },
+    {
+      "company": "Tricae",
+      "start": "2012-05",
+      "end": "2014-06",
+      "duration": [
+        2,
+        2
+      ],
+      "pt": {
+        "role": "UX/UI Designer",
+        "bullets": [
+          "Design de interfaces para web, iOS e Android.",
+          "Criação de fluxos, wireframes e protótipos com foco em usabilidade.",
+          "Colaboração com tecnologia e produto, apoio a pesquisas e testes de usabilidade e evolução do design system."
+        ]
+      },
+      "en": {
+        "role": "UX/UI Designer",
+        "bullets": [
+          "Designed interfaces for web, iOS and Android.",
+          "Created flows, wireframes and prototypes with a focus on usability.",
+          "Partnered with engineering and product, supported research and usability testing, and helped evolve the design system."
+        ]
+      }
+    },
+    {
+      "company": "Casa Nova",
+      "start": "2010-05",
+      "end": "2012-05",
+      "duration": [
+        2,
+        1
+      ],
+      "pt": {
+        "role": "Front-end",
+        "bullets": [
+          "Liderança de projetos front-end, da estruturação à validação final.",
+          "Coordenação da equipe de produção e revisão técnica das entregas.",
+          "Desenvolvimento cross-browser seguindo padrões W3C."
+        ]
+      },
+      "en": {
+        "role": "Front-end",
+        "bullets": [
+          "Led front-end projects from planning through final validation.",
+          "Coordinated the production team and reviewed technical deliverables.",
+          "Built cross-browser experiences following W3C standards."
+        ]
+      }
+    },
+    {
+      "company": "Vonex",
+      "start": "2009-04",
+      "end": "2010-05",
+      "duration": [
+        1,
+        2
+      ],
+      "pt": {
+        "role": "Web Design",
+        "bullets": [
+          "Redesenho estrutural e reorganização de conteúdo de portais web.",
+          "Otimização de busca e navegação com foco em usabilidade.",
+          "Criação de interfaces mobile, apresentações interativas e peças em Flash para marketing."
+        ]
+      },
+      "en": {
+        "role": "Web Design",
+        "bullets": [
+          "Redesigned web portal structure and reorganized content.",
+          "Improved search and navigation with a focus on usability.",
+          "Created mobile interfaces, interactive presentations and Flash assets for marketing."
+        ]
+      }
+    },
+    {
+      "company": "Hypnotiq",
+      "start": "2007-10",
+      "end": "2009-04",
+      "duration": [
+        1,
+        7
+      ],
+      "pt": {
+        "role": "Web Design",
+        "bullets": [
+          "Arquitetura da informação e usabilidade de sites e sistemas web.",
+          "Criação de wireframes e peças multimídia em Flash.",
+          "Planejamento de campanhas para mídias sociais e mobile."
+        ]
+      },
+      "en": {
+        "role": "Web Design",
+        "bullets": [
+          "Worked on information architecture and usability for websites and web applications.",
+          "Created wireframes and Flash multimedia assets.",
+          "Planned social media and mobile campaigns."
+        ]
+      }
+    }
+  ],
+  "copy": {
+    "pt-BR": {
+      "eyebrow": "Currículo profissional",
+      "greeting": "Olá!",
+      "letter": [
+        "Sou Product Designer com trajetória profissional iniciada em 2007, conectando design, tecnologia e estratégia de negócio.",
+        "Minha experiência passa pelo desenvolvimento front-end, UX/UI Design, liderança de equipes e construção de Design Systems.",
+        "Acredito que boas experiências digitais nascem da colaboração, da compreensão dos problemas e da capacidade de transformar complexidade em soluções simples, consistentes e escaláveis."
+      ],
+      "download": "Baixar CV (PDF)",
+      "stats": {
+        "clock": "Anos de experiência",
+        "pen": "Anos em UX/UI Design",
+        "layers": "Anos em Design Systems"
+      },
+      "experience": "Experiência profissional",
+      "about": "Sobre mim",
+      "aboutLink": "Conheça minha trajetória",
+      "specialtiesTitle": "Especialidades",
+      "knowledgeTitle": "Conhecimentos técnicos",
+      "skillsTitle": "Competências técnicas",
+      "skills": [
+        [
+          "UX e Produto",
+          "Product Design, UX Strategy, UX Research, UI Design, Interaction Design, Design Thinking e Arquitetura da Informação"
+        ],
+        [
+          "Design Systems e Design Ops",
+          "Design Systems, documentação, padronização de processos e integração com times ágeis"
+        ],
+        [
+          "Desenvolvimento e Analytics",
+          "Desenvolvimento front-end, Web Analytics, SEO, e-mail marketing e campanhas digitais"
+        ]
+      ],
+      "toolsTitle": "Ferramentas e tecnologias",
+      "toolCategories": {
+        "design": "Design e prototipação",
+        "management": "Documentação e gestão",
+        "development": "Desenvolvimento",
+        "analytics": "Analytics"
+      },
+      "softTitle": "Soft skills",
+      "languagesTitle": "Idiomas",
+      "objectiveTitle": "Objetivo profissional",
+      "present": "Atual",
+      "caseLink": "Ver case completo",
+      "summary": "Senior Product Designer com foco em Visual Design e Design Ops. Trabalho com design systems escaláveis e integro times de tecnologia, produto e negócio para criar experiências acessíveis, consistentes e centradas nas pessoas.",
+      "specialties": [
+        "Product Design",
+        "Design Systems",
+        "Design Ops",
+        "Visual Design",
+        "UX Strategy",
+        "UX Research",
+        "UI Design",
+        "Interaction Design",
+        "Arquitetura da Informação",
+        "Acessibilidade",
+        "Front-end"
+      ],
+      "knowledge": [
+        [
+          "UX e Produto",
+          "UX Strategy, UX Research, UI Design, Product Design, Interaction Design, Design Thinking, Arquitetura da Informação"
+        ],
+        [
+          "Ferramentas",
+          "Figma, Sketch, Adobe XD, Zeplin, Pacote Adobe, Miro, Zeroheight"
+        ],
+        [
+          "Design Ops e Gestão",
+          "Design System, documentação, padronização de fluxos, integração com times ágeis, Jira, Confluence, Trello, Git (básico para versionamento de design)"
+        ],
+        [
+          "Desenvolvimento e Analytics",
+          "HTML, CSS, JavaScript (básico), WordPress, Google Analytics, Hotjar, Tag Manager, SEO, e-mail marketing, campanhas digitais"
+        ]
+      ],
+      "soft": [
+        "Organização",
+        "Comunicação",
+        "Liderança",
+        "Colaboração",
+        "Documentação"
+      ],
+      "languages": [
+        [
+          "Português",
+          "Nativo"
+        ],
+        [
+          "Inglês",
+          "Intermediário"
+        ],
+        [
+          "Espanhol",
+          "Básico"
+        ]
+      ],
+      "objective": "Atuar em Product Design, Visual Design e Design Ops, contribuindo para a evolução de produtos digitais com consistência, escalabilidade e foco nas pessoas. Conectar design, tecnologia e negócio para criar soluções eficientes e de impacto estratégico."
+    },
+    "en": {
+      "eyebrow": "Professional résumé",
+      "greeting": "Hello!",
+      "letter": [
+        "I’m a Product Designer. I started my career in 2007, bringing together design, technology, and business strategy.",
+        "My experience spans front-end development, UX/UI design, team leadership, and building design systems.",
+        "I believe great digital experiences come from working together, understanding the problem, and turning complexity into simple, consistent, and scalable solutions."
+      ],
+      "download": "Download CV (PDF)",
+      "stats": {
+        "clock": "Years of experience",
+        "pen": "Years in UX/UI Design",
+        "layers": "Years in Design Systems"
+      },
+      "experience": "Professional experience",
+      "about": "About me",
+      "aboutLink": "Explore my background",
+      "specialtiesTitle": "Specialties",
+      "knowledgeTitle": "Technical knowledge",
+      "skillsTitle": "Technical skills",
+      "skills": [
+        [
+          "UX and Product",
+          "Product Design, UX Strategy, UX Research, UI Design, Interaction Design, Design Thinking, and Information Architecture"
+        ],
+        [
+          "Design Systems and Design Ops",
+          "Design Systems, documentation, process standardization, and working with agile teams"
+        ],
+        [
+          "Development and Analytics",
+          "Front-end development, Web Analytics, SEO, email marketing, and digital campaigns"
+        ]
+      ],
+      "toolsTitle": "Tools and technologies",
+      "toolCategories": {
+        "design": "Design and prototyping",
+        "management": "Documentation and management",
+        "development": "Development",
+        "analytics": "Analytics"
+      },
+      "softTitle": "Soft skills",
+      "languagesTitle": "Languages",
+      "objectiveTitle": "Career objective",
+      "present": "Present",
+      "caseLink": "View full case",
+      "summary": "Senior Product Designer focused on Visual Design and Design Ops. I work with scalable design systems and bring engineering, product and business teams together to create accessible, consistent experiences centered on people.",
+      "specialties": [
+        "Product Design",
+        "Design Systems",
+        "Design Ops",
+        "Visual Design",
+        "UX Strategy",
+        "UX Research",
+        "UI Design",
+        "Interaction Design",
+        "Information Architecture",
+        "Accessibility",
+        "Front-end"
+      ],
+      "knowledge": [
+        [
+          "UX and Product",
+          "UX Strategy, UX Research, UI Design, Product Design, Interaction Design, Design Thinking, Information Architecture"
+        ],
+        [
+          "Tools",
+          "Figma, Sketch, Adobe XD, Zeplin, Adobe Creative Suite, Miro, Zeroheight"
+        ],
+        [
+          "Design Ops and Management",
+          "Design systems, documentation, workflow standards, agile teams, Jira, Confluence, Trello, Git (basic design version control)"
+        ],
+        [
+          "Development and Analytics",
+          "HTML, CSS, JavaScript (basic), WordPress, Google Analytics, Hotjar, Tag Manager, SEO, email marketing, digital campaigns"
+        ]
+      ],
+      "soft": [
+        "Organization",
+        "Communication",
+        "Leadership",
+        "Collaboration",
+        "Documentation"
+      ],
+      "languages": [
+        [
+          "Portuguese",
+          "Native"
+        ],
+        [
+          "English",
+          "Intermediate"
+        ],
+        [
+          "Spanish",
+          "Basic"
+        ]
+      ],
+      "objective": "Work in Product Design, Visual Design and Design Ops to evolve consistent, scalable digital products centered on people. Connect design, technology and business to deliver efficient solutions with strategic impact."
+    }
+  }
+}

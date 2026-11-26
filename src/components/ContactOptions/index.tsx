@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { ArrowUpRight, Chat, Close, Mail, WhatsApp } from '@/components/Icons'
 import { CaseLinkContent } from '@/components/CaseLink'
 import linkStyles from '@/components/CaseLink/CaseLink.module.scss'
-import { useFocusTrap, useScrollLock } from '@/lib/hooks'
+import { useFocusTrap, useMediaQuery, useScrollLock } from '@/lib/hooks'
 import { contactPageDetails } from '@/data/contactPage'
 import styles from './ContactOptions.module.scss'
 
@@ -24,7 +24,11 @@ function PhoneIcon() {
   </svg>
 }
 
-function PhoneSheet({ onClose, trigger, whatsapp }: { onClose: () => void; trigger: HTMLElement | null; whatsapp: string }) {
+function PhoneSheet({ onClose, trigger, overlayClassName }: {
+  onClose: () => void
+  trigger: HTMLElement
+  overlayClassName?: string
+}) {
   const { t } = useTranslation()
   const reduced = useReducedMotion()
   const present = useIsPresent()
@@ -34,7 +38,7 @@ function PhoneSheet({ onClose, trigger, whatsapp }: { onClose: () => void; trigg
   useFocusTrap(ref, present, onClose, trigger)
 
   return (
-    <motion.div className={styles.sheetOverlay} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+    <motion.div className={[styles.sheetOverlay, overlayClassName].filter(Boolean).join(' ')} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       transition={{ duration: reduced ? 0 : 0.28 }} onClick={(event) => { if (event.target === event.currentTarget) onClose() }}>
       <motion.div ref={ref} className={styles.sheet} role="dialog" aria-modal="true" aria-labelledby={id} aria-describedby={`${id}-description`}
         initial={{ y: reduced ? 0 : '100%' }} animate={{ y: 0 }} exit={{ y: reduced ? 0 : '100%' }}
@@ -49,7 +53,7 @@ function PhoneSheet({ onClose, trigger, whatsapp }: { onClose: () => void; trigg
         <a className={styles.sheetOption} href={contactPageDetails.telephone} onClick={onClose}>
           <PhoneIcon /><span><strong>{t('contactPage.direct.call')}</strong><span>{t('contactPage.direct.callDescription')}</span></span><ArrowUpRight size={16} />
         </a>
-        <a className={styles.sheetOption} href={whatsapp} target="_blank" rel="noopener noreferrer" onClick={onClose}>
+        <a className={styles.sheetOption} href={contactPageDetails.whatsapp} target="_blank" rel="noopener noreferrer" onClick={onClose}>
           <WhatsApp size={18} /><span><strong>{t('contactPage.direct.whatsapp')}</strong><span>{t('contactPage.direct.whatsappDescription')}</span></span><ArrowUpRight size={16} />
           <span className="visually-hidden">{t('a11y.opensInNewTab')}</span>
         </a>
@@ -58,36 +62,60 @@ function PhoneSheet({ onClose, trigger, whatsapp }: { onClose: () => void; trigg
   )
 }
 
-export function ContactOptions({ footer = false }: { footer?: boolean }) {
+const PHONE_SHEET_QUERY = '(max-width: 1023.98px)'
+
+export function PhoneContactLink({ className, children, overlayClassName }: {
+  className: string
+  children: ReactNode
+  overlayClassName?: string
+}) {
   const { t } = useTranslation()
-  const [open, setOpen] = useState(false)
-  const [trigger, setTrigger] = useState<HTMLElement | null>(null)
-  const close = useCallback(() => setOpen(false), [])
-  const whatsapp = contactPageDetails.whatsapp
+  const usesSheet = useMediaQuery(PHONE_SHEET_QUERY)
+  const [trigger, setTrigger] = useState<HTMLAnchorElement | null>(null)
+  const close = useCallback(() => setTrigger(null), [])
 
   return (
     <>
-      <ul className={`${styles.direct} ${footer ? styles.footer : ''}`}>
-        {footer && <>
-          <li><Link className={`${linkStyles.link} ${styles.directLink}`} to="/contato"><ContactIcon footer={footer}><Chat size={20} /></ContactIcon><ContactLabel footer={footer}>{t('footer.sendMessage')}</ContactLabel></Link></li>
-          <li><a className={`${linkStyles.link} ${styles.directLink}`} href={`mailto:${contactPageDetails.email}`}><ContactIcon footer={footer}><Mail size={20} /></ContactIcon><ContactLabel footer={footer}>{t('footer.sendEmail')}</ContactLabel></a></li>
-        </>}
-        <li>
-          <a className={`${linkStyles.link} ${styles.directLink}`} href={whatsapp} target="_blank" rel="noopener noreferrer" onClick={(event) => {
-            // Match the existing lg breakpoint, including landscape tablets.
-            if (window.matchMedia('(max-width: 1023.98px)').matches) {
-              event.preventDefault()
-              setTrigger(event.currentTarget)
-              setOpen(true)
-            }
-          }}>
-            <ContactIcon footer={footer}><WhatsApp size={footer ? 16 : 18} /></ContactIcon><ContactLabel footer={footer}>{contactPageDetails.phoneLabel}</ContactLabel>
-            <span className="visually-hidden">{t('a11y.opensInNewTab')}</span>
-          </a>
-        </li>
-        {!footer && <li><a className={`${linkStyles.link} ${styles.directLink}`} href={`mailto:${contactPageDetails.email}`}><Mail size={18} /><CaseLinkContent>{contactPageDetails.email}</CaseLinkContent></a></li>}
-      </ul>
-      {createPortal(<AnimatePresence>{open && <PhoneSheet onClose={close} trigger={trigger} whatsapp={whatsapp} />}</AnimatePresence>, document.body)}
+      <a
+        className={className}
+        href={contactPageDetails.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-haspopup={usesSheet ? 'dialog' : undefined}
+        onClick={(event) => {
+          if (window.matchMedia(PHONE_SHEET_QUERY).matches) {
+            event.preventDefault()
+            setTrigger(event.currentTarget)
+          }
+        }}
+      >
+        {children}
+        {!usesSheet && <span className="visually-hidden">{t('a11y.opensInNewTab')}</span>}
+      </a>
+      {createPortal(
+        <AnimatePresence>
+          {trigger && <PhoneSheet onClose={close} trigger={trigger} overlayClassName={overlayClassName} />}
+        </AnimatePresence>,
+        document.body,
+      )}
     </>
+  )
+}
+
+export function ContactOptions({ footer = false }: { footer?: boolean }) {
+  const { t } = useTranslation()
+  return (
+    <ul className={`${styles.direct} ${footer ? styles.footer : ''}`}>
+      {footer && <>
+        <li><Link className={`${linkStyles.link} ${styles.directLink}`} to="/contato"><ContactIcon footer={footer}><Chat size={20} /></ContactIcon><ContactLabel footer={footer}>{t('footer.sendMessage')}</ContactLabel></Link></li>
+        <li><a className={`${linkStyles.link} ${styles.directLink}`} href={`mailto:${contactPageDetails.email}`}><ContactIcon footer={footer}><Mail size={20} /></ContactIcon><ContactLabel footer={footer}>{t('footer.sendEmail')}</ContactLabel></a></li>
+      </>}
+      <li>
+        <PhoneContactLink className={`${linkStyles.link} ${styles.directLink}`}>
+          <ContactIcon footer={footer}><WhatsApp size={footer ? 16 : 18} /></ContactIcon><ContactLabel footer={footer}>{contactPageDetails.phoneLabel}</ContactLabel>
+        </PhoneContactLink>
+      </li>
+      {!footer && <li><a className={`${linkStyles.link} ${styles.directLink}`} href={`mailto:${contactPageDetails.email}`}><Mail size={18} /><CaseLinkContent>{contactPageDetails.email}</CaseLinkContent></a></li>}
+    </ul>
   )
 }

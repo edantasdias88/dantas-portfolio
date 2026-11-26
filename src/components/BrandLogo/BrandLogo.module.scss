@@ -1,0 +1,9 @@
+.logo {
+  --brand-wordmark-ink: #070A0F;
+  display: block;
+  height: auto;
+}
+
+:global([data-theme='dark']) .logo {
+  --brand-wordmark-ink: #FFFFFF;
+}

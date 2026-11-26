@@ -138,4 +138,23 @@
 .media .portrait {
   aspect-ratio: 628 / 740;
   border-radius: var(--radius-photo);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 25%;
+    background: linear-gradient(to top, rgb(0 0 0 / 70%), transparent);
+    pointer-events: none;
+  }
+}
+
+.portraitLabel {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 3px #000, 0 0 8px rgb(0 0 0 / 80%);
 }

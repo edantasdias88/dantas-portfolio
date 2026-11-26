@@ -3,11 +3,13 @@ import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { contactPageDetails } from '@/data/contactPage'
 import { mainNav } from '@/data/navigation'
-import { useContact } from '@/lib/contact'
 import { useFocusTrap, useScrollLock } from '@/lib/hooks'
-import { Button } from '../Button'
-import { ArrowUpRight, Close } from '../Icons'
+import { CaseLinkContent } from '../CaseLink'
+import caseLinkStyles from '../CaseLink/CaseLink.module.scss'
+import { PhoneContactLink } from '../ContactOptions'
+import { ArrowUpRight, Close, WhatsApp } from '../Icons'
 import { LanguageToggle } from '../LanguageToggle'
 import { ThemeToggle } from '../ThemeToggle'
 import logo from '@/assets/images/logo-wordmark.webp'
@@ -28,7 +30,6 @@ export function FullscreenMenu({ open, onClose, returnFocusTo }: Props) {
 
 function Panel({ onClose, returnFocusTo }: Omit<Props, 'open'>) {
   const { t } = useTranslation()
-  const { openContact } = useContact()
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
   // Libera scroll, foco e `inert` assim que fecha, sem esperar a animação de saída.
@@ -105,20 +106,12 @@ function Panel({ onClose, returnFocusTo }: Omit<Props, 'open'>) {
           animate={{ opacity: 1 }}
           transition={{ duration: reduce ? 0 : 0.4, delay: reduce ? 0 : 0.35 }}
         >
-          <div className={styles.setting}>
-            <span className={styles.settingLabel}>{t('nav.language')}</span>
-            <LanguageToggle />
-          </div>
-          <Button
-            arrow
-            onClick={(event) => {
-              const trigger = returnFocusTo
-              onClose()
-              openContact(trigger ?? event.currentTarget)
-            }}
-          >
-            {t('common.cta')}
-          </Button>
+          <LanguageToggle />
+          <PhoneContactLink className={`${caseLinkStyles.link} ${styles.contact}`} overlayClassName={styles.contactSheet}>
+            <WhatsApp width="1em" height="1em" />
+            <span className="visually-hidden">{t('footer.whatsapp')} </span>
+            <CaseLinkContent tone="project">{contactPageDetails.phoneLabel}</CaseLinkContent>
+          </PhoneContactLink>
         </motion.div>
       </motion.div>
     </div>

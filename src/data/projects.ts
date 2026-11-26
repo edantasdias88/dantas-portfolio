@@ -6,6 +6,7 @@ import iruasCover from '@/assets/projects/iruas/iruas-cover.jpg'
 import iruasBrand from '@/assets/projects/iruas/iruas-brand-black.svg'
 import iruasBrandDark from '@/assets/projects/iruas/iruas-brand-lime.svg'
 import iruasCaseHero from '@/assets/projects/iruas/hero-camera-discovery.webp'
+import { caaCaseSlug } from './caaRoutes'
 
 export type ProjectKey = 'caa' | 'iruas' | 'dantasDs'
 export type ProjectVisualVariant = 'platform' | 'mobile' | 'system'
@@ -37,7 +38,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     key: 'caa',
-    slug: 'caa',
+    slug: caaCaseSlug,
     visual: 'platform',
     image: { src: caaImage, width: 1672, height: 941 },
     caseHero: {

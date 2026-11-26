@@ -1,9 +1,32 @@
 @use 'styles/tokens' as *;
 
-.section {
-  padding-block: var(--section-y);
-  border-top: 1px solid var(--border-subtle);
+.aboutPage {
+  --about-section-gap: var(--space-9);
+  --about-section-extra: var(--space-9);
+  display: grid;
+  row-gap: var(--about-section-gap);
+  padding-block-end: var(--about-section-gap);
+
+  > section:first-child { padding-block-end: 0; }
+
+  // O padding do bloco colorido ocupa parte do intervalo entre os conteúdos.
+  > :global(#como-e-trabalhar-comigo) {
+    margin-block: calc(-1 * var(--working-section-padding));
+  }
+
+  @include up(md) {
+    --about-section-gap: var(--space-11);
+    --about-section-extra: var(--space-11);
+  }
+
+  @include up(lg) {
+    --about-section-gap: var(--space-160);
+    --about-section-extra: var(--space-120);
+  }
 }
+
+.visionSection { padding-block-end: var(--about-section-extra); }
+.servicesCta { padding-block-start: var(--about-section-extra); }
 
 .editorial,
 .vision {
@@ -45,11 +68,6 @@
   color: var(--content-secondary);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
-}
-
-.toolsSection {
-  padding-block: clamp(36px, 5vw, 64px);
-  border-block: 1px solid var(--border-subtle);
 }
 
 .toolsContainer { min-width: 0; }
@@ -114,7 +132,7 @@
     border-color: var(--border-default);
     background: var(--background-elevated);
 
-    .logo { transform: translateY(-2px) scale(1.04); filter: none; opacity: 1; }
+    .logo { transform: translateY(-2px) scale(1.04); opacity: 1; }
   }
 }
 
@@ -123,15 +141,11 @@
   width: 36px;
   height: 36px;
   object-fit: contain;
-  filter: grayscale(1) brightness(0.48);
-  opacity: 0.82;
-  transition: transform 225ms var(--ease-out), filter 225ms var(--ease-out), opacity 225ms var(--ease-out);
+  opacity: 0.65;
+  transition: transform 250ms var(--ease-out), opacity 250ms var(--ease-out);
 }
 
-:global([data-theme='dark']) .tool:not(:hover) .logo {
-  filter: grayscale(1) brightness(0) invert(1);
-  opacity: 0.78;
-}
+
 
 .toolName {
   color: var(--content-secondary);
@@ -166,18 +180,16 @@
   }
 }
 
-.servicesCta {
-  padding-block: var(--section-y);
-  border-top: 1px solid var(--border-subtle);
-}
-
 .servicesCtaInner {
   display: grid;
-  align-items: end;
-  gap: var(--space-8);
+  align-items: start;
+  gap: var(--space-7);
+
+  @include up(md) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
 
   @include up(lg) {
-    grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--space-11);
   }
 }
@@ -188,6 +200,7 @@
 
 .ctaTitle {
   max-width: 12ch;
+  margin-top: var(--space-4);
   font-size: clamp(2.5rem, 1.4rem + 3.8vw, 4.5rem);
   line-height: 1;
   letter-spacing: var(--ls-tight);
@@ -199,32 +212,41 @@
 }
 
 .servicesLink {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-3);
-  width: fit-content;
-  padding-block: var(--space-2);
-  border-bottom: 1px solid currentColor;
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--border-subtle);
   color: var(--content-primary);
-  font-size: 1.125rem;
-  transition: color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+  transition: color 250ms ease-in-out;
 
-  span:last-child {
-    transition: transform var(--dur-base) var(--ease-out);
+  svg {
+    flex-shrink: 0;
+    transform-origin: center;
+    transition: transform 250ms ease-in-out;
   }
 
-  &:hover {
-    color: var(--accent-content);
-    border-color: var(--accent-content);
+  @include up(lg) { font-size: 1.5rem; }
 
-    span:last-child {
-      transform: translate(2px, -2px);
-    }
+  @include hover {
+    color: var(--accent-content);
+
+    svg { transform: rotate(45deg); }
   }
 
   &:focus-visible {
+    color: var(--accent-content);
     outline: 2px solid var(--border-focus);
-    outline-offset: 5px;
+    outline-offset: -2px;
+
+    svg { transform: rotate(45deg); }
+  }
+
+  @include reduced-motion {
+    &, svg { transition: none; }
+    &:is(:hover, :focus-visible) svg { transform: none; }
   }
 }
 

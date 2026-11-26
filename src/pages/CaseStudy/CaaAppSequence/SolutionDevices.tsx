@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { iPhoneFrame as IPhoneFrame } from '@/components/iPhoneFrame'
 import { Reveal } from '@/components/Reveal'
 import { caaAppAssets } from '@/data/caaAppAssets'
+import { CarouselNavigation } from './CarouselNavigation'
 import styles from './CaaAppSequence.module.scss'
 
 const areas = ['feed', 'properties', 'services', 'iago'] as const
@@ -85,6 +86,14 @@ export function SolutionDevices() {
 
   return (
     <Reveal className={styles.solutionDevices} y={12}>
+      <CarouselNavigation
+        count={areas.length}
+        active={active}
+        controls={id}
+        className={styles.deviceControls}
+        label={t('case.caaPresentation.solution.navigationLabel')}
+        onNavigate={goTo}
+      />
       <ul
         ref={track}
         id={id}
@@ -103,7 +112,7 @@ export function SolutionDevices() {
         {areas.map((area) => (
           <li key={area}>
             <figure>
-              <IPhoneFrame {...caaAppAssets.screens[area]} alt={t(`case.caaPresentation.screens.${area}`)} />
+              <IPhoneFrame {...caaAppAssets.screens[area]} alt={t(`case.caaPresentation.screens.${area}`)} className={styles.solutionPhone} />
               <figcaption className={styles.deviceCaption}>
                 <strong>{t(`case.caaPresentation.architecture.${area}`)}</strong>
                 <span>{t(`case.caaPresentation.solution.features.${area}`)}</span>
@@ -112,18 +121,6 @@ export function SolutionDevices() {
           </li>
         ))}
       </ul>
-      <div className={styles.deviceIndicators} role="group" aria-label={t('case.caaPresentation.solution.navigationLabel')}>
-        {areas.map((area, index) => (
-          <button
-            key={area}
-            type="button"
-            aria-label={t(`case.caaPresentation.architecture.${area}`)}
-            aria-controls={id}
-            aria-current={index === active ? 'true' : undefined}
-            onClick={() => goTo(index)}
-          />
-        ))}
-      </div>
     </Reveal>
   )
 }

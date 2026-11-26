@@ -61,8 +61,7 @@
 .logo {
   width: 229px;
   height: auto;
-  filter: var(--logo-filter);
-  transition: width var(--dur-slow) var(--ease-out), filter var(--dur-theme) var(--ease-out);
+  transition: width var(--dur-slow) var(--ease-out);
 
   :global(html[data-initial-transition]) & {
     opacity: 0;

@@ -1,11 +1,14 @@
+import { BadgeList } from '@/components/BadgeList'
+import { useLayoutEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router'
 import experienceAudit from '@/assets/images/experience-audit.jpg'
 import brandsIdentity from '@/assets/images/brands-identity.jpg'
 import iruasMockup from '@/assets/projects/iruas/iruas-mockup.webp'
 import websitesDesktop from '@/assets/images/websites-desktop.jpg'
 import { Accordion } from '@/components/Accordion'
 import { Reveal } from '@/components/Reveal'
-import { services } from '@/data/services'
+import { linkedServices, services } from '@/data/services'
 import styles from './Services.module.scss'
 
 const MEDIA = {
@@ -17,15 +20,47 @@ const MEDIA = {
 
 export function Services() {
   const { t } = useTranslation()
-  const accordionItems = services.map((service) => {
-    const key = service.key
+  const { search } = useLocation()
+  const sectionRef = useRef<HTMLElement>(null)
+  const requestedKey = new URLSearchParams(search).get('servico')
+  const linkedService = linkedServices.find(({ key }) => key === requestedKey)
+  const requestedService = linkedService ?? services.find(({ key }) => key === requestedKey)
+  const availableServices = linkedService ? [...services, linkedService] : services
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current
+    const header = document.querySelector('[data-theme-control]')?.closest('header')
+    if (!section || !header) return
+
+    const updateInset = () => {
+      section.style.setProperty('--services-header-bottom', `${Math.max(0, header.getBoundingClientRect().bottom)}px`)
+    }
+    updateInset()
+
+    const observer = new ResizeObserver(updateInset)
+    observer.observe(header)
+    return () => observer.disconnect()
+  }, [])
+
+  useLayoutEffect(() => {
+    if (!requestedService) return
+    const frame = requestAnimationFrame(() => {
+      const trigger = sectionRef.current?.querySelector<HTMLButtonElement>('button[aria-expanded="true"][aria-controls]')
+      trigger?.focus({ preventScroll: true })
+      trigger?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [requestedService])
+
+  const accordionItems = availableServices.map((service) => {
+    const { key, media: mediaKey } = service
     const tags = t(`services.items.${key}.tags`, { returnObjects: true })
-    const media = service.media ? MEDIA[service.media] : null
+    const media = mediaKey ? MEDIA[mediaKey] : null
 
     return {
       id: key,
       title: t(`services.items.${key}.title`),
-      description: t(`services.items.${key}.summary`),
+      description: mediaKey ? t(`services.items.${key}.summary`) : undefined,
       content: (
         <div className={styles.card} data-media={Boolean(service.media)}>
           {media && (
@@ -42,19 +77,17 @@ export function Services() {
             </div>
           )}
           <div className={styles.content}>
-            <p className={styles.category}>{t(`services.items.${key}.category`)}</p>
-            <p className={styles.headline}>
-              <span>{t(`services.items.${key}.headline`)}</span>{' '}
-              <span className={styles.muted}>{t(`services.items.${key}.headlineMuted`)}</span>
-            </p>
+            {mediaKey && (
+              <>
+                <p className={styles.category}>{t(`services.items.${key}.category`)}</p>
+                <p className={styles.headline}>
+                  <span>{t(`services.items.${key}.headline`)}</span>{' '}
+                  <span className={styles.muted}>{t(`services.items.${key}.headlineMuted`)}</span>
+                </p>
+              </>
+            )}
             <p className={styles.description}>{t(`services.items.${key}.description`)}</p>
-            <ul className={styles.tags}>
-              {tags.map((tag) => (
-                <li key={tag} className={styles.tag}>
-                  {tag}
-                </li>
-              ))}
-            </ul>
+            <BadgeList items={tags} className={styles.tags} />
           </div>
         </div>
       ),
@@ -62,7 +95,7 @@ export function Services() {
   })
 
   return (
-    <section id="servicos" className={styles.section} aria-labelledby="services-title">
+    <section ref={sectionRef} id="servicos" className={styles.section} aria-labelledby="services-title" data-linked-service={requestedService?.key}>
       <div className={styles.silk} aria-hidden="true" />
       <div className={`container ${styles.grid}`}>
         <div className={styles.intro}>
@@ -77,7 +110,12 @@ export function Services() {
           </Reveal>
         </div>
 
-        <Accordion items={accordionItems} initialOpenId={services[0].key} />
+        <Accordion
+          key={requestedService?.key}
+          items={accordionItems}
+          initialOpenId={requestedService?.key ?? services[0].key}
+          scrollDuration={500}
+        />
       </div>
     </section>
   )
