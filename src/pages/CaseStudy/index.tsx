@@ -21,6 +21,7 @@ export default function CaseStudyPage() {
   if (!project) return <NotFoundPage />
 
   const key = project.key
+  if (key === 'iruas') return <IruasSequence />
   const name = t(`projects.items.${key}.name`)
   const tags = t(`projects.items.${key}.tags`, { returnObjects: true })
   const heroDetails: CaseHeroDetail[] = key === 'caa'
@@ -41,27 +42,9 @@ export default function CaseStudyPage() {
           values: t('projects.items.caa.hero.platform').split('\n'),
         },
       ]
-    : key === 'iruas'
-      ? [
-          {
-            kind: 'role',
-            label: t('case.sections.role'),
-            values: [t('projects.items.iruas.hero.role')],
-          },
-          {
-            kind: 'period',
-            label: t('case.sections.period'),
-            values: [t('projects.items.iruas.hero.period')],
-          },
-          {
-            kind: 'platform',
-            label: t('case.sections.platform'),
-            values: t('projects.items.iruas.hero.platform').split('\n'),
-          },
-        ]
     : []
   const index = projects.indexOf(project)
-  const nextKey = key === 'caa' ? 'iruas' : 'caa'
+  const nextKey = 'caa'
   const next = projects.find((item) => item.key === nextKey) ?? projects[(index + 1) % projects.length]
 
   return (
@@ -80,7 +63,7 @@ export default function CaseStudyPage() {
           title={t(`projects.items.${key}.title`)}
           description={t(`projects.items.${key}.description`)}
           logo={project.caseHero.logo}
-          logoAlt={key === 'caa' || key === 'iruas' ? t(`projects.items.${key}.hero.logoAlt`) : undefined}
+          logoAlt={key === 'caa' ? t(`projects.items.${key}.hero.logoAlt`) : undefined}
           accent={project.caseHero.accent}
           details={heroDetails}
         />
@@ -105,41 +88,6 @@ export default function CaseStudyPage() {
 
       {key === 'caa' ? (
         <CaaAppSequence />
-      ) : key === 'iruas' ? (
-        <>
-          <section className={page.block} aria-labelledby="iruas-story-title">
-            <div className={`container ${page.blockGrid}`}>
-              <div className={styles.storyLead}>
-                <h2 id="iruas-story-title" className={page.blockTitle}>
-                  {t('case.iruasStory.title')}
-                </h2>
-                <div className={styles.storyIntro}>
-                  <p>{t('case.iruasStory.intro')}</p>
-                  <p>{t('case.iruasStory.introContinuation')}</p>
-                </div>
-              </div>
-              <div className={styles.storySections}>
-                <section className={styles.storySection} aria-labelledby="iruas-challenge-title">
-                  <h3 id="iruas-challenge-title">{t('case.iruasStory.challenge.label')}</h3>
-                  <p>{t('case.iruasStory.challenge.text')}</p>
-                </section>
-                <section className={styles.storySection} aria-labelledby="iruas-process-title">
-                  <h3 id="iruas-process-title">{t('case.iruasStory.process.label')}</h3>
-                  <p>{t('case.iruasStory.process.text')}</p>
-                  <p>{t('case.iruasStory.process.continuation')}</p>
-                  <p>{t('case.iruasStory.process.goal')}</p>
-                </section>
-                <section className={styles.storySection} aria-labelledby="iruas-results-title">
-                  <h3 id="iruas-results-title">{t('case.iruasStory.results.label')}</h3>
-                  <p>{t('case.iruasStory.results.text')}</p>
-                  <p>{t('case.iruasStory.results.continuation')}</p>
-                  <p>{t('case.iruasStory.results.final')}</p>
-                </section>
-              </div>
-            </div>
-          </section>
-          <IruasSequence />
-        </>
       ) : (
         <>
           <section className={page.block} aria-labelledby="case-overview">

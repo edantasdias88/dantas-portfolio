@@ -5,7 +5,7 @@
     "socialImageAlt": "Portrait of Edilson Dantas, digital product designer.",
     "cases": {
       "caa": "A platform connecting people looking for properties with those offering them, creating more opportunities for brokers and buyers.",
-      "iruas": "A real estate search experience exploring different ways to discover homes and neighborhoods to live in.",
+      "iruas": "An iRuas Product Design case study exploring property discovery by location, routes, camera, reactions and filters, alongside listing creation and management.",
       "dantasDs": "A design system connecting foundations, tokens, and components to support consistency and reuse across products and brands."
     },
     "home": {
@@ -550,44 +550,162 @@
         "services": "Services screen showing professional profiles."
       }
     },
-    "iruasStory": {
-      "title": "Behind the experience",
-      "intro": "iRuas is an app focused on property search, rethinking how people discover homes. The idea is to broaden search possibilities, allowing discovery through different means: visual exploration of properties, observing the surrounding area, routes or text searches.",
-      "introContinuation": "The app was conceived to bring these experiences together in one product, offering alternatives for people to explore properties according to their intent and context. Rather than relying on a single path, the search considers different ways to find and learn about properties.",
+    "iruasCase": {
+      "hero": {
+        "eyebrow": "iRuas — Product Design",
+        "title": "Your next home might be along the way.",
+        "description": "A new way to discover homes that connects digital search with the experience of exploring the city."
+      },
+      "context": {
+        "title": "A new perspective on the search for a home.",
+        "paragraphs": [
+          "Searching for a home is about more than finding a property that matches your filters. It also means getting to know the area, exploring its streets, understanding the neighborhood, and imagining what it would be like to live there.",
+          "iRuas brings these experiences together by connecting property discovery to the city and making search more intuitive and better integrated into everyday life."
+        ]
+      },
       "challenge": {
-        "label": "Challenge",
-        "text": "The challenge was to rethink the traditional real estate search experience and explore new ways of discovering properties. Instead of centering the journey solely on filters and text searches, the idea was to broaden interaction possibilities by considering different behaviors and situations in which someone might become interested in a property.",
-        "continuation": "These modes also needed to come together in a consistent experience, with clear flows and navigation that made each search method understandable without making the app complex. The challenge was to balance variety with ease of use and maintain a coherent experience across the different modes."
+        "title": "How can the city become part of the search experience?",
+        "paragraphs": [
+          "Traditional property platforms center much of the experience on listings, filters, and address searches. But you might also discover a home on a walk, on your commute, or while getting to know a new neighborhood.",
+          "The design challenge was to bring those experiences together so people could discover homes more naturally while keeping conventional search tools available."
+        ],
+        "points": [
+          "Connect digital search to the physical environment.",
+          "Make it easier to discover homes while on the move.",
+          "Reduce the complexity of researching properties.",
+          "Make property exploration more intuitive.",
+          "Simplify publishing and managing listings."
+        ]
       },
-      "process": {
-        "label": "Process",
-        "text": "The process involved conceiving the product and defining four search modes: card interaction, camera, routes and text. Each was designed to offer a distinct way to explore properties, considering different intentions and contexts of use.",
-        "continuation": "The interactive search proposes visual exploration through swipeable cards. Camera search brings the digital experience closer to places observed in person. Route search lets people explore properties along a journey or from a defined route, while text search provides a direct way to search and view results.",
-        "goal": "Along with defining these modes, the work involved organizing flows, navigation and interfaces to bring the different experiences together in one app. The goal was to shape a clear, consistent journey in which each mode could broaden the ways people discover properties."
+      "solution": {
+        "title": "A more natural way to discover homes.",
+        "paragraphs": [
+          "iRuas brings different ways to explore the property market into one experience. Alongside traditional search, the app explores discovery by location, along routes, and through the camera.",
+          "The experience was designed to support different moments in the journey, from first exploring a neighborhood to organizing interests and following up on relevant opportunities."
+        ],
+        "points": [
+          "Location-based exploration",
+          "Discovery along routes",
+          "Camera-led identification",
+          "Reactions to properties",
+          "Simplified publishing and management"
+        ]
       },
-      "results": {
-        "label": "Results",
-        "text": "The result was the conception of a real estate app structured around four search modes: card interaction, camera, routes and text. This combination broadens the ways people can explore properties, bringing different discovery methods into one experience.",
-        "continuation": "The concept approaches property search from different perspectives, from visual and interactive exploration to direct search or discovery based on the user’s surroundings and routes. Rather than relying on a single mechanism, iRuas was conceived to offer different search paths within an integrated experience.",
-        "final": "The project moved into development, carrying forward the proposal for a more flexible and varied real estate experience."
-      }
-    },
-    "iruasSequence": {
-      "ariaLabel": "Visual sequence for the iRuas app",
-      "heroAlt": "A person explores a residential building facade with a phone on an urban street.",
-      "screensLabel": "iRuas search modes",
+      "experience": {
+        "title": "Different ways to find the right place.",
+        "paragraphs": [
+          "Everyone looks for a home differently. Some prefer to explore a neighborhood, others start with specific filters, and some discover possibilities as they move through the city.",
+          "iRuas brings these ways of interacting together in a single mobile experience."
+        ]
+      },
+      "routes": {
+        "eyebrow": "Geolocation",
+        "title": "Discover homes as you move through the city.",
+        "paragraphs": [
+          "Search can extend beyond an area you looked up beforehand. By planning a route or exploring what is nearby in real time, you can discover properties along the way.",
+          "The concept brings property search closer to the routes that already shape everyday life."
+        ]
+      },
+      "camera": {
+        "eyebrow": "Visual discovery",
+        "title": "Point. Discover. Explore.",
+        "paragraphs": [
+          "When you come across a property on a walk, the phone camera can be the starting point for finding out more.",
+          "The concept connects the curiosity sparked by a physical place with information available online."
+        ]
+      },
+      "reactions": {
+        "eyebrow": "Interaction",
+        "title": "Find homes that feel right for you.",
+        "paragraphs": [
+          "Property discovery can also be more visual and spontaneous.",
+          "Reactions let you express interest, organize preferences, and revisit properties that caught your eye."
+        ]
+      },
+      "search": {
+        "eyebrow": "Search customization",
+        "title": "More control over what you look for.",
+        "paragraphs": [
+          "For more specific needs, iRuas proposes a structured search experience that lets you refine results by location, transaction type, property features, and preferences."
+        ]
+      },
+      "publish": {
+        "eyebrow": "Advertiser experience",
+        "title": "Listing a property can be straightforward.",
+        "paragraphs": [
+          "A property listing needs many details, from its location and features to pricing, photos, and a description.",
+          "iRuas breaks the process into steps so advertisers can complete it gradually and see their progress."
+        ],
+        "note": "Location, details, pricing, and presentation each have their own step. Save and exit lets advertisers pause and return later."
+      },
+      "ai": {
+        "eyebrow": "Artificial intelligence",
+        "title": "Less effort to write a better listing.",
+        "paragraphs": [
+          "Writing a property title and description can be one of the more time-consuming parts of publishing.",
+          "iRuas explores AI-generated suggestions based on the information advertisers provide, with room to review and personalize them before publishing."
+        ],
+        "note": "Both the suggested title and description are editable. The advertiser retains control of the final text."
+      },
+      "management": {
+        "eyebrow": "Listing management",
+        "title": "Keep track of your listings in one place.",
+        "paragraphs": [
+          "Alongside publishing, iRuas proposes an area for reviewing active listings, resuming work in progress, and viewing performance information."
+        ],
+        "note": "The figures shown are examples from the prototype interface."
+      },
+      "system": {
+        "eyebrow": "Visual system",
+        "title": "A visual language built to evolve.",
+        "paragraphs": [
+          "An experience with several journeys needs consistency across components, interactions, and visual choices.",
+          "iRuas explores a visual language that ties together navigation, forms, maps, cards, and discovery, keeping the experience familiar across the app."
+        ],
+        "note": "The screens show how segmented controls, forms, listing cards, navigation icons, and empty states carry across journeys."
+      },
+      "closing": {
+        "title": "More than searching. Discovering.",
+        "paragraphs": [
+          "iRuas explores a different way to think about real estate by connecting technology and location with everyday behavior.",
+          "By bringing together different forms of discovery and simplifying key journeys, the project proposes an experience that accompanies people as they connect with the city and look for their next place to call home."
+        ]
+      },
+      "metadata": "An iRuas Product Design case study exploring property discovery by location, routes, camera, reactions and filters, alongside listing creation and management.",
+      "photo": "A person using a smartphone on a residential street surrounded by buildings.",
+      "prototype": "Screens from the original prototype",
+      "palette": "Colors observed in the prototype",
+      "type": "Type observed in the prototype",
+      "position": "{{current}} of {{total}}",
       "screens": {
-        "gestures": { "label": "Gesture search", "alt": "Screen for discovering properties with gestures." },
-        "camera": { "label": "Camera search", "alt": "Screen for searching properties with a camera." },
-        "routes": { "label": "Route search", "alt": "Screen for discovering properties along a route." },
-        "text": { "label": "Text search", "alt": "Screen for text-based property search." }
-      },
-      "pairLabel": "Architecture and app interface",
-      "propertyAlt": "Contemporary home and residential building on a tree-lined street at dusk.",
-      "detailAlt": "Property detail screen displayed on a smartphone.",
-      "passengerAlt": "A passenger checks a map while looking at a residential street from a car.",
-      "streetAlt": "Wide view of a contemporary residential street with homes, apartment buildings, trees and illuminated facades.",
-      "closingLabel": "Four ways to discover properties"
+        "camera": "Guidance to point the camera at the main entrance",
+        "aim": "Identification area in the camera interface",
+        "address": "Address confirmation after the camera step",
+        "route": "Route setup with an origin and destination",
+        "realtime": "Real-time mode for exploring nearby",
+        "map": "Route map with property markers",
+        "react": "Property card with the Love reaction",
+        "history": "Reaction history with Love, Like, and Not now",
+        "empty": "Empty state for loved properties",
+        "filters": "Filters with Rent, Buy, and New",
+        "location": "Location search with neighborhood suggestions",
+        "type": "Property type selection",
+        "features": "Property feature filters",
+        "area": "Minimum floor area filter",
+        "prices": "Transaction price filter",
+        "amenities": "Selection of property details and amenities",
+        "results": "Property card in search results",
+        "publish": "Listing address with postal code, street number, and unit",
+        "details": "Property features step",
+        "value": "Pricing step with price, property tax, and condo fees",
+        "media": "Presentation step with photo upload",
+        "ai": "AI-suggested title and description in editable fields",
+        "manage": "My listings screen with in-progress listings",
+        "active": "Property listings and their publication statuses",
+        "metrics": "Listing metrics screen with illustrative figures",
+        "notifications": "Notifications about property listings",
+        "plans": "Plans for featuring listings"
+      }
     },
     "sections": {
       "context": "Context",

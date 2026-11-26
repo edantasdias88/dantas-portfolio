@@ -98,12 +98,13 @@ function seoBuildPlugin(root: string, basePath: string, configuredSiteUrl: strin
           ['dantasDs', 'dantas-ds'],
         ].map(([key, slug]) => {
           const project = projects[key]
-          const titleText = project.title.replace(/\s+/g, ' ')
+          const titleText = (key === 'iruas' ? pt.case.iruasCase.hero.title : project.title).replace(/\s+/g, ' ')
           return {
             path: `/case/${slug}`,
             title: `${project.name} — ${titleText}`,
             description: meta.cases[key],
             workName: `${project.name} — ${titleText}`,
+            customSocial: key === 'iruas',
           }
         }),
       ]

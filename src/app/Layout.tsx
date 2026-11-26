@@ -12,6 +12,7 @@ export function Layout() {
   const { pathname } = useLocation()
   const matches = useMatches()
   const isNotFound = matches.some((match) => match.id === 'not-found')
+  const isIruas = matches.some((match) => match.params.slug === 'iruas')
   const isCv = matches.some((match) => match.id === 'cv')
   const reduce = useReducedMotion()
 
@@ -22,12 +23,12 @@ export function Layout() {
           {t('a11y.skipToContent')}
         </a>
       )}
-      {!isNotFound && <Header />}
+      {!isNotFound && <Header overIruasHero={isIruas} />}
       <main id="main" tabIndex={-1} style={{ outline: 'none' }}>
-        <Suspense fallback={<div style={{ minHeight: '100svh' }} />}>
+        <Suspense fallback={<div style={{ minHeight: '100svh', background: isIruas ? '#0f1115' : undefined }} />}>
           <motion.div
             key={pathname}
-            initial={reduce ? false : { opacity: 0, y: 8 }}
+            initial={reduce || isIruas ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
           >

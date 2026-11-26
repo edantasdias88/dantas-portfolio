@@ -11,12 +11,24 @@ import styles from './CaaAppSequence.module.scss'
 
 type Screen = keyof typeof caaAppAssets.screens
 
+export type ExperienceScreen = {
+  id: string
+  src: string
+  width: number
+  height: number
+  alt: string
+}
+
 interface ExperienceCarouselProps {
-  slides: readonly Screen[]
+  slides: readonly (Screen | ExperienceScreen)[]
   title: string
   description: string
   id: string
   reversed?: boolean
+  eyebrow?: string
+  supportingCopy?: readonly string[]
+  className?: string
+  positionLabel?: (current: number, total: number) => string
 }
 
 interface StageLayout {
@@ -30,14 +42,13 @@ interface StageLayout {
   enterX: number
 }
 
-function PhoneSlide({ name, index, current, progress, layout }: {
-  name: Screen
+function PhoneSlide({ screen, index, current, progress, layout }: {
+  screen: ExperienceScreen
   index: number
   current: number
   progress: MotionValue<number>
   layout: StageLayout
 }) {
-  const { t } = useTranslation()
   const offset = useTransform(progress, (position) => index - position)
   const x = useTransform(offset, [-1, 0, 1, 2], [layout.exitX, 0, layout.x, layout.enterX])
   const y = useTransform(offset, [0, 1], [0, layout.y])
@@ -50,12 +61,15 @@ function PhoneSlide({ name, index, current, progress, layout }: {
       style={{ width: layout.width, left: layout.left, top: layout.top, x, y, scale, opacity }}
       aria-hidden={index < current || index > current + 1}
     >
-      <IPhoneFrame {...caaAppAssets.screens[name]} alt={t(`case.caaPresentation.screens.${name}`)} />
+      <IPhoneFrame {...screen} />
     </motion.figure>
   )
 }
 
-export function ExperienceCarousel({ slides, title, description, id, reversed = false }: ExperienceCarouselProps) {
+export function ExperienceCarousel({
+  slides, title, description, id, reversed = false, eyebrow, supportingCopy, className, positionLabel,
+}: ExperienceCarouselProps) {
+  const { t } = useTranslation()
   const reduced = useReducedMotion()
   const progress = useMotionValue(0)
   const stage = useRef<HTMLDivElement>(null)
@@ -175,11 +189,14 @@ export function ExperienceCarousel({ slides, title, description, id, reversed = 
   const stageId = `${id}-slides`
 
   return (
-    <Reveal className={reversed ? `${styles.duet} ${styles.duetReversed}` : styles.duet}>
+    <Reveal className={[styles.duet, reversed && styles.duetReversed, className].filter(Boolean).join(' ')}>
       <div className={styles.discovery}>
+        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <Heading id={id}>{title}</Heading>
         <div className={styles.discoveryCopy}>
           <p>{description}</p>
+          {supportingCopy?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {positionLabel && <p aria-live="polite">{positionLabel(selected + 1, slides.length)}</p>}
           <div onKeyDown={onKeyDown}>
             <CarouselNavigation count={slides.length} active={selected} transitioning={busy} controls={stageId} onNavigate={navigate} />
           </div>
@@ -198,9 +215,13 @@ export function ExperienceCarousel({ slides, title, description, id, reversed = 
       >
         <div ref={primary} className={styles.discoverySlot} aria-hidden="true" />
         <div ref={secondary} className={styles.discoverySlot} aria-hidden="true" />
-        {layout && slides.map((name, index) => (
-          <PhoneSlide key={name} name={name} index={index} current={current} progress={progress} layout={layout} />
-        ))}
+        {layout && slides.map((item, index) => {
+          const screen = typeof item === 'string'
+            ? { ...caaAppAssets.screens[item], id: item, alt: t(`case.caaPresentation.screens.${item}`) }
+            : item
+
+          return <PhoneSlide key={screen.id} screen={screen} index={index} current={current} progress={progress} layout={layout} />
+        })}
       </div>
     </Reveal>
   )

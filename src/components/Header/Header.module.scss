@@ -186,3 +186,46 @@
     background: currentColor;
   }
 }
+
+// Interpolate the glass stops without changing the shared theme palette.
+@property --iruas-header-highlight {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --iruas-header-surface {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --iruas-header-reflection {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+.header[data-iruas-header] {
+  padding-block-start: env(safe-area-inset-top, 0px);
+
+  .inner {
+    --iruas-header-highlight: var(--glass-header-highlight);
+    --iruas-header-surface: var(--glass-header-surface);
+    --iruas-header-reflection: var(--glass-header-reflection);
+
+    transition-property: width, height, margin-top, padding, gap, border-radius, border-color, background, box-shadow,
+      --iruas-header-highlight, --iruas-header-surface, --iruas-header-reflection;
+    transition-duration: var(--dur-slow), var(--dur-slow), var(--dur-slow), var(--dur-slow), var(--dur-slow),
+      var(--dur-slow), var(--dur-base), var(--dur-slow), 0s, var(--dur-base), var(--dur-base), var(--dur-base);
+  }
+
+  .compact, .inner:not(.compact) .nav {
+    background: linear-gradient(90deg, var(--iruas-header-highlight), var(--iruas-header-surface) 50%, var(--iruas-header-reflection));
+  }
+  .inner:not(.compact) .nav { transition-duration: var(--dur-slow), var(--dur-slow), var(--dur-base), var(--dur-slow), 0s; }
+  .logo path { transition: fill var(--dur-base) var(--ease-out); }
+  .menuIcon, .divider { transition: background-color var(--dur-base) var(--ease-out); }
+
+  @include reduced-motion {
+    .inner, .nav, .logo path, .navButton, .menuIcon, .divider { transition: none; }
+  }
+}

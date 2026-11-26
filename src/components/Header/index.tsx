@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { useMotionValueEvent, useScroll } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -8,7 +8,7 @@ import { FullscreenMenu } from '../FullscreenMenu'
 import { Moon, Sun } from '../Icons'
 import styles from './Header.module.scss'
 
-export function Header() {
+export function Header({ overIruasHero = false }: { overIruasHero?: boolean }) {
   const { t } = useTranslation()
   const { theme, toggleTheme } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -19,6 +19,44 @@ export function Header() {
   const { scrollY } = useScroll()
   const close = useCallback(() => setMenuOpen(false), [])
   const isDark = theme === 'dark'
+  const inner = useRef<HTMLDivElement>(null)
+  const [heroOverlap, setHeroOverlap] = useState(true)
+
+  useLayoutEffect(() => {
+    if (!overIruasHero) return
+    const main = document.getElementById('main')
+    const bar = inner.current
+    if (!main || !bar) return
+
+    let hero: HTMLElement | null = null
+    const update = () => {
+      if (!hero) return
+      const bounds = hero.getBoundingClientRect()
+      const header = bar.getBoundingClientRect()
+      setHeroOverlap(bounds.bottom > header.top && bounds.top < header.bottom)
+    }
+    const sizeObserver = new ResizeObserver(update)
+    const findHero = () => {
+      hero = main.querySelector('[data-iruas-hero]')
+      if (!hero) return
+      mountObserver.disconnect()
+      sizeObserver.observe(hero)
+      update()
+    }
+    const mountObserver = new MutationObserver(findHero)
+    setHeroOverlap(true)
+    mountObserver.observe(main, { childList: true, subtree: true })
+    sizeObserver.observe(bar)
+    findHero()
+    window.addEventListener('resize', update)
+    window.addEventListener('scroll', update, { passive: true })
+    return () => {
+      mountObserver.disconnect()
+      sizeObserver.disconnect()
+      window.removeEventListener('resize', update)
+      window.removeEventListener('scroll', update)
+    }
+  }, [overIruasHero])
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
     setIsCompact((compact) => {
@@ -28,8 +66,9 @@ export function Header() {
   })
 
   return (
-    <header className={styles.header}>
-      <div className={`container ${styles.inner} ${isCompact ? styles.compact : ''}`}>
+    <header className={styles.header} data-iruas-header={overIruasHero || undefined}>
+      <div ref={inner} className={`container ${styles.inner} ${isCompact ? styles.compact : ''}`}
+        data-theme={overIruasHero && heroOverlap ? 'dark' : undefined}>
         <Link to="/" className={styles.brand} aria-label={t('a11y.home')}>
           <BrandLogo
             className={styles.logo}

@@ -1,23 +1,30 @@
-import heroCamera from '@/assets/projects/iruas/hero-camera-discovery.webp'
-import passengerRoute from '@/assets/projects/iruas/passenger-route-discovery.webp'
-import propertyArchitecture from '@/assets/projects/iruas/property-architecture.webp'
-import residentialStreet from '@/assets/projects/iruas/urban-residential-street.webp'
-import discoveryScreen from '@/assets/projects/iruas/capture-discovery.png'
-import cameraScreen from '@/assets/projects/iruas/capture-camera.svg?url'
-import routeScreen from '@/assets/projects/iruas/capture-routes.png'
-import searchScreen from '@/assets/projects/iruas/capture-search.svg?url'
-import interfaceDetail from '@/assets/projects/iruas/capture-detail.png'
+import active from '@/assets/projects/iruas/figma-screens/active.webp'
+import address from '@/assets/projects/iruas/figma-screens/address.webp'
+import ai from '@/assets/projects/iruas/figma-screens/ai.webp'
+import aim from '@/assets/projects/iruas/figma-screens/aim.webp'
+import amenities from '@/assets/projects/iruas/figma-screens/amenities.webp'
+import area from '@/assets/projects/iruas/figma-screens/area.webp'
+import camera from '@/assets/projects/iruas/figma-screens/camera.webp'
+import details from '@/assets/projects/iruas/figma-screens/details.webp'
+import empty from '@/assets/projects/iruas/figma-screens/empty.webp'
+import features from '@/assets/projects/iruas/figma-screens/features.webp'
+import filters from '@/assets/projects/iruas/figma-screens/filters.webp'
+import history from '@/assets/projects/iruas/figma-screens/history.webp'
+import location from '@/assets/projects/iruas/figma-screens/location.webp'
+import manage from '@/assets/projects/iruas/figma-screens/manage.webp'
+import map from '@/assets/projects/iruas/figma-screens/map.webp'
+import media from '@/assets/projects/iruas/figma-screens/media.webp'
+import metrics from '@/assets/projects/iruas/figma-screens/metrics.webp'
+import notifications from '@/assets/projects/iruas/figma-screens/notifications.webp'
+import plans from '@/assets/projects/iruas/figma-screens/plans.webp'
+import prices from '@/assets/projects/iruas/figma-screens/prices.webp'
+import publish from '@/assets/projects/iruas/figma-screens/publish.webp'
+import react from '@/assets/projects/iruas/figma-screens/react.webp'
+import realtime from '@/assets/projects/iruas/figma-screens/realtime.webp'
+import results from '@/assets/projects/iruas/figma-screens/results.webp'
+import route from '@/assets/projects/iruas/figma-screens/route.webp'
+import type from '@/assets/projects/iruas/figma-screens/type.webp'
+import value from '@/assets/projects/iruas/figma-screens/value.webp'
 
-export const iruasCaseAssets = {
-  heroCamera,
-  passengerRoute,
-  propertyArchitecture,
-  residentialStreet,
-  interfaceDetail: { src: interfaceDetail, width: 750, height: 1624 },
-  screens: [
-    { id: 'gestures', src: discoveryScreen, width: 375, height: 812 },
-    { id: 'camera', src: cameraScreen, width: 270, height: 608 },
-    { id: 'routes', src: routeScreen, width: 750, height: 1624 },
-    { id: 'text', src: searchScreen, width: 270, height: 608 },
-  ] as const,
-}
+export const iruasScreens = { active, address, ai, aim, amenities, area, camera, details, empty, features, filters, history, location, manage, map, media, metrics, notifications, plans, prices, publish, react, realtime, results, route, type, value }
+export type IruasScreen = keyof typeof iruasScreens

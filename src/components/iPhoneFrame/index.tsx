@@ -10,6 +10,7 @@ interface IPhoneFrameProps {
   /** Maximum rendered width. The frame still shrinks to fit its container. */
   size?: CSSProperties['maxWidth']
   shadow?: boolean
+  loading?: 'eager' | 'lazy'
 }
 
 export function iPhoneFrame({
@@ -20,6 +21,7 @@ export function iPhoneFrame({
   className,
   size,
   shadow = true,
+  loading = 'lazy',
 }: IPhoneFrameProps) {
   return (
     <div
@@ -30,7 +32,7 @@ export function iPhoneFrame({
       <div className={styles.chassis}>
         <span className={styles.sideButtons} aria-hidden="true" />
         <div className={styles.bezel}>
-          <img className={styles.screen} src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+          <img className={styles.screen} src={src} alt={alt} width={width} height={height} loading={loading} decoding="async" />
         </div>
       </div>
     </div>

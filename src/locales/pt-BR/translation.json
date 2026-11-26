@@ -5,7 +5,7 @@
     "socialImageAlt": "Retrato de Edilson Dantas, designer de produtos digitais.",
     "cases": {
       "caa": "Uma plataforma que aproxima quem busca de quem oferece imóveis, com mais oportunidades para corretores e pessoas.",
-      "iruas": "Uma experiência de busca imobiliária que explora diferentes formas de encontrar imóveis e regiões para morar.",
+      "iruas": "Case de Product Design do iRuas. Uma proposta de descoberta de imóveis por localização, trajetos, câmera, reações e filtros, com fluxos de publicação e gestão de anúncios.",
       "dantasDs": "Um sistema de design que conecta fundamentos, tokens e componentes para criar consistência e reutilização entre produtos e marcas."
     },
     "home": {
@@ -550,44 +550,162 @@
         "services": "Tela de serviços com perfis profissionais."
       }
     },
-    "iruasStory": {
-      "title": "Por trás da experiência",
-      "intro": "O iRuas é um aplicativo focado em busca de imóveis, transformando a maneira como as pessoas descobrem imóveis. A proposta parte da ideia de ampliar as possibilidades de busca, permitindo que a descoberta aconteça de diferentes formas, seja pela exploração visual de imóveis, pela observação do ambiente ao redor, por trajetos ou por pesquisas textuais.",
-      "introContinuation": "O aplicativo foi concebido para reunir essas diferentes experiências em um único produto, oferecendo alternativas para que o usuário explore imóveis de acordo com sua intenção e contexto. Dessa forma, a busca deixa de depender de um único caminho e passa a considerar diferentes maneiras de encontrar e conhecer imóveis.",
+    "iruasCase": {
+      "context": {
+        "title": "Uma nova perspectiva sobre a busca por imóveis.",
+        "paragraphs": [
+          "A busca por um imóvel vai além de encontrar uma propriedade que corresponda a determinados filtros. Ela também envolve conhecer a região, explorar as ruas, entender a vizinhança e imaginar como seria viver naquele lugar.",
+          "O iRuas propõe aproximar essas experiências, conectando a descoberta de imóveis ao ambiente urbano e permitindo que a busca aconteça de maneira mais contextual, intuitiva e integrada à rotina das pessoas."
+        ]
+      },
       "challenge": {
-        "label": "Desafio",
-        "text": "O desafio foi repensar a experiência tradicional de busca imobiliária e explorar novas formas de descoberta. Em vez de concentrar a jornada exclusivamente em filtros e pesquisas textuais, a proposta era ampliar as possibilidades de interação, considerando diferentes comportamentos e situações em que uma pessoa pode se interessar por um imóvel.",
-        "continuation": "Também era necessário reunir essas modalidades em uma experiência consistente, com fluxos claros e uma navegação que permitisse compreender cada forma de busca sem tornar o aplicativo complexo. O desafio estava em equilibrar a variedade de possibilidades com a simplicidade de uso, mantendo uma experiência coerente entre as diferentes modalidades."
+        "title": "Como transformar a cidade em parte da experiência de busca?",
+        "paragraphs": [
+          "As plataformas imobiliárias tradicionais concentram grande parte da experiência em listas de anúncios, filtros e pesquisas por endereço. Entretanto, a descoberta de um imóvel também pode acontecer durante um passeio, no caminho para o trabalho ou ao conhecer uma nova região.",
+          "O desafio do iRuas foi explorar uma experiência que aproximasse esses dois universos, permitindo que as pessoas descobrissem imóveis de forma mais natural, sem abrir mão das ferramentas tradicionais de busca."
+        ],
+        "points": [
+          "Conectar a busca digital ao ambiente físico.",
+          "Facilitar a descoberta de imóveis durante deslocamentos.",
+          "Reduzir a complexidade da pesquisa imobiliária.",
+          "Tornar a exploração de imóveis mais intuitiva.",
+          "Simplificar a publicação e a gestão de anúncios."
+        ]
       },
-      "process": {
-        "label": "Processo",
-        "text": "O processo envolveu a concepção do produto e a definição de quatro modalidades de busca: interação por cards, câmera, rotas e texto. Cada uma foi pensada para oferecer uma forma distinta de explorar imóveis, considerando diferentes intenções e contextos de uso.",
-        "continuation": "A busca por interação propõe uma exploração visual por meio de cards que podem ser deslizados. A modalidade por câmera aproxima a experiência digital dos lugares observados presencialmente. A busca por rotas permite explorar imóveis ao longo de um trajeto ou a partir de um percurso definido, enquanto a busca por texto oferece uma maneira direta de pesquisar e visualizar resultados.",
-        "goal": "Além da definição dessas modalidades, o trabalho envolveu a organização dos fluxos, da navegação e das interfaces, buscando integrar as diferentes experiências em um único aplicativo. O objetivo foi estruturar uma jornada clara e consistente, na qual cada modalidade contribuísse para ampliar as possibilidades de descoberta."
+      "solution": {
+        "title": "Descobrir imóveis de um jeito mais natural.",
+        "paragraphs": [
+          "O iRuas reúne diferentes formas de explorar o mercado imobiliário em uma única experiência. Além da busca tradicional, o aplicativo propõe a descoberta de imóveis por localização, trajetos e identificação pela câmera.",
+          "A experiência foi pensada para acompanhar o usuário em diferentes momentos da sua jornada, desde a exploração inicial até a organização de seus interesses e o contato com oportunidades relevantes."
+        ],
+        "points": [
+          "Exploração por localização",
+          "Descoberta durante trajetos",
+          "Identificação pela câmera",
+          "Reações a imóveis",
+          "Publicação e gestão simplificada"
+        ]
       },
-      "results": {
-        "label": "Resultados",
-        "text": "O resultado foi a concepção de um aplicativo imobiliário estruturado em quatro modalidades de busca: interação por cards, câmera, rotas e texto. Essa combinação amplia as possibilidades de explorar imóveis, reunindo diferentes formas de descoberta em uma única experiência.",
-        "continuation": "A proposta permite abordar a busca imobiliária por diferentes perspectivas, desde uma exploração visual e interativa até a pesquisa direta ou a descoberta a partir do ambiente e dos trajetos do usuário. Em vez de depender de um único mecanismo, o iRuas foi concebido para oferecer diferentes caminhos de busca dentro de uma experiência integrada.",
-        "final": "O projeto avançou para a etapa de desenvolvimento, levando adiante a proposta de uma experiência imobiliária mais flexível e diversificada."
-      }
-    },
-    "iruasSequence": {
-      "ariaLabel": "Sequência visual do aplicativo iRuas",
-      "heroAlt": "Uma pessoa explora a fachada de um edifício residencial com o celular em uma rua urbana.",
-      "screensLabel": "Modalidades de busca do iRuas",
+      "experience": {
+        "title": "Diferentes caminhos para encontrar o lugar certo.",
+        "paragraphs": [
+          "Cada pessoa possui uma maneira diferente de procurar um imóvel. Algumas preferem explorar uma região, outras utilizam filtros específicos ou descobrem oportunidades enquanto se deslocam pela cidade.",
+          "O iRuas reúne diferentes possibilidades de interação em uma experiência mobile integrada."
+        ]
+      },
+      "routes": {
+        "title": "Descubra imóveis enquanto percorre a cidade.",
+        "paragraphs": [
+          "A experiência de busca deixa de estar limitada a uma região pesquisada previamente. Com a possibilidade de traçar rotas ou explorar o entorno em tempo real, o usuário pode descobrir imóveis ao longo de seus deslocamentos.",
+          "O conceito aproxima a busca imobiliária dos caminhos que já fazem parte da rotina das pessoas."
+        ],
+        "eyebrow": "GEOLOCALIZAÇÃO"
+      },
+      "camera": {
+        "title": "Aponte. Descubra. Explore.",
+        "paragraphs": [
+          "Ao encontrar um imóvel durante um passeio pela cidade, o usuário pode utilizar a câmera do smartphone como ponto de partida para sua descoberta.",
+          "A proposta é aproximar a curiosidade despertada pelo ambiente físico das informações disponíveis no universo digital."
+        ],
+        "eyebrow": "DESCOBERTA VISUAL"
+      },
+      "reactions": {
+        "title": "Encontre imóveis que combinam com você.",
+        "paragraphs": [
+          "A descoberta de imóveis também pode acontecer de maneira mais visual e espontânea.",
+          "Por meio de reações, o usuário pode demonstrar seu interesse, organizar suas preferências e revisitar imóveis que chamaram sua atenção."
+        ],
+        "eyebrow": "INTERAÇÃO"
+      },
+      "search": {
+        "title": "Mais controle sobre o que você procura.",
+        "paragraphs": [
+          "Para quem possui necessidades mais específicas, o iRuas também oferece uma experiência de busca estruturada, permitindo refinar os resultados de acordo com localização, tipo de negociação, características e preferências relacionadas ao imóvel."
+        ],
+        "eyebrow": "PERSONALIZAÇÃO DA BUSCA"
+      },
+      "publish": {
+        "title": "Anunciar um imóvel não precisa ser complicado.",
+        "paragraphs": [
+          "A publicação de um imóvel envolve diversas informações, desde sua localização até características, valores, fotografias e descrição.",
+          "Para tornar essa experiência mais organizada, o iRuas divide o processo em etapas, permitindo que o anunciante avance progressivamente e acompanhe seu progresso."
+        ],
+        "eyebrow": "EXPERIÊNCIA DO ANUNCIANTE",
+        "note": "Localização, detalhes, valores e destaque têm etapas próprias. A opção Salvar e sair permite interromper o preenchimento e retomá-lo depois."
+      },
+      "ai": {
+        "title": "Menos esforço para criar anúncios melhores.",
+        "paragraphs": [
+          "Escrever um título e uma descrição para um imóvel pode ser uma etapa trabalhosa da publicação.",
+          "O iRuas propõe utilizar inteligência artificial para gerar sugestões de conteúdo a partir das informações fornecidas pelo anunciante, permitindo que ele revise e personalize o resultado antes de publicar."
+        ],
+        "eyebrow": "INTELIGÊNCIA ARTIFICIAL",
+        "note": "O título e a descrição sugeridos podem ser editados. O anunciante mantém o controle do conteúdo final."
+      },
+      "management": {
+        "title": "Acompanhe seus anúncios em um só lugar.",
+        "paragraphs": [
+          "Além da publicação, o iRuas oferece ao anunciante uma experiência para acompanhar seus imóveis, consultar anúncios ativos, retomar publicações em andamento e visualizar informações relacionadas ao desempenho."
+        ],
+        "eyebrow": "GESTÃO IMOBILIÁRIA",
+        "note": "Os números exibidos são exemplos da interface do protótipo."
+      },
+      "system": {
+        "title": "Uma linguagem visual preparada para evoluir.",
+        "paragraphs": [
+          "Uma experiência que reúne diferentes jornadas exige consistência entre seus componentes, padrões de interação e decisões visuais.",
+          "A interface do iRuas explora uma linguagem visual que conecta navegação, formulários, mapas, cards e elementos de descoberta, buscando manter a experiência familiar ao longo de todo o aplicativo."
+        ],
+        "eyebrow": "SISTEMA VISUAL",
+        "note": "As telas mostram como segmentação, formulários, cards, ícones de navegação e estados vazios se repetem em diferentes jornadas."
+      },
+      "closing": {
+        "title": "Mais do que buscar, descobrir.",
+        "paragraphs": [
+          "O iRuas explora uma maneira diferente de pensar a experiência imobiliária, aproximando tecnologia, localização e comportamento cotidiano.",
+          "Ao reunir diferentes formas de descoberta e simplificar jornadas importantes, o projeto propõe uma experiência que acompanha as pessoas na relação com a cidade e na busca pelo próximo lugar para chamar de casa."
+        ]
+      },
+      "hero": {
+        "eyebrow": "iRuas — Product Design",
+        "title": "Sua próxima casa pode estar no seu caminho.",
+        "description": "Uma nova maneira de descobrir imóveis, conectando o mundo digital à experiência de explorar a cidade."
+      },
+      "metadata": "Case de Product Design do iRuas. Uma proposta de descoberta de imóveis por localização, trajetos, câmera, reações e filtros, com fluxos de publicação e gestão de anúncios.",
+      "photo": "Pessoa com smartphone em uma rua residencial cercada por edifícios.",
+      "prototype": "Telas do protótipo original",
+      "palette": "Cores observadas no protótipo",
+      "type": "Tipografia observada",
+      "position": "{{current}} de {{total}}",
       "screens": {
-        "gestures": { "label": "Busca por gestos", "alt": "Tela de descoberta de imóveis por gestos." },
-        "camera": { "label": "Busca por câmera", "alt": "Tela de busca de imóveis por câmera." },
-        "routes": { "label": "Busca por rotas", "alt": "Tela de descoberta de imóveis ao longo de uma rota." },
-        "text": { "label": "Busca por texto", "alt": "Tela de pesquisa textual de imóveis." }
-      },
-      "pairLabel": "Arquitetura e interface do aplicativo",
-      "propertyAlt": "Casa contemporânea e edifício residencial em uma rua arborizada ao anoitecer.",
-      "detailAlt": "Tela de detalhes de imóvel exibida em um smartphone.",
-      "passengerAlt": "Passageira consulta um mapa enquanto observa uma rua residencial do carro.",
-      "streetAlt": "Vista ampla de uma rua residencial contemporânea, com casas, edifícios, árvores e fachadas iluminadas.",
-      "closingLabel": "Quatro modalidades de descoberta de imóveis"
+        "camera": "Orientação para apontar para a entrada principal do imóvel",
+        "aim": "Área de identificação na interface da câmera",
+        "address": "Confirmação do endereço após a etapa de câmera",
+        "route": "Configuração de uma rota com os pontos de partida e destino",
+        "realtime": "Modo Tempo real para explorar o entorno",
+        "map": "Mapa do trajeto com marcadores de imóveis",
+        "react": "Card de imóvel com a reação Amei",
+        "history": "Histórico de reações com Amei, Gostei e Agora não",
+        "empty": "Estado vazio no histórico de imóveis amados",
+        "filters": "Filtros com Alugar, Comprar e Novo",
+        "location": "Busca de localização com sugestões de bairros",
+        "type": "Seleção de tipo de imóvel",
+        "features": "Filtros de características do imóvel",
+        "area": "Filtro de metragem mínima",
+        "prices": "Filtro de valores da negociação",
+        "amenities": "Seleção de detalhes e comodidades do imóvel",
+        "results": "Card de imóvel nos resultados de busca",
+        "publish": "Localização do anúncio com CEP, número e complemento",
+        "details": "Etapa de características do imóvel",
+        "value": "Etapa de valores com preço, IPTU e condomínio",
+        "media": "Etapa de destaque com inclusão de fotografias",
+        "ai": "Título e descrição sugeridos por IA em campos editáveis",
+        "manage": "Painel Meus anúncios com publicações em andamento",
+        "active": "Lista de anúncios e seus estados de publicação",
+        "metrics": "Tela de métricas com números ilustrativos",
+        "notifications": "Notificações relacionadas à publicação de imóveis",
+        "plans": "Opções de planos para destacar anúncios"
+      }
     },
     "sections": {
       "context": "Contexto",
